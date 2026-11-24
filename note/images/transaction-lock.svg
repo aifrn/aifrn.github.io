@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="360" viewBox="0 0 940 360" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" fill="#282d35">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#5b6270"/>
+    </marker>
+  </defs>
+  <rect width="940" height="360" fill="#f3f4f6"/>
+  <text x="30" y="38" font-size="20" font-weight="700">10위 한 자리를 두 명이 동시에 등록할 때</text>
+  <text x="30" y="62" font-size="13" fill="#5b6270">pg_advisory_xact_lock(1001)이 두 트랜잭션을 한 줄로 세운다 (기존 9위 520점, 10위 500점)</text>
+
+  <!-- 시간축 -->
+  <line x1="140" y1="300" x2="910" y2="300" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="900" y="322" text-anchor="end" font-size="12" fill="#5b6270">시간 →</text>
+
+  <text x="30" y="128" font-size="15" font-weight="700">요청 A</text>
+  <text x="30" y="148" font-size="12" fill="#5b6270">510점</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="140" y="108" width="120" height="44" rx="6" fill="#2f5fd3"/><text x="200" y="135" fill="#fff">잠금 획득</text>
+    <rect x="264" y="108" width="130" height="44" rx="6" fill="#e3ecfd" stroke="#2f5fd3"/><text x="329" y="135">커트라인 500 확인</text>
+    <rect x="398" y="108" width="120" height="44" rx="6" fill="#e3ecfd" stroke="#2f5fd3"/><text x="458" y="135">INSERT 1행</text>
+    <rect x="522" y="108" width="120" height="44" rx="6" fill="#282d35"/><text x="582" y="135" fill="#fff">COMMIT·해제</text>
+  </g>
+  <text x="660" y="135" font-size="13" font-weight="700" fill="#2f5fd3">→ 201 등록 성공</text>
+
+  <text x="30" y="218" font-size="15" font-weight="700">요청 B</text>
+  <text x="30" y="238" font-size="12" fill="#5b6270">510점</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="170" y="198" width="472" height="44" rx="6" fill="#fff" stroke="#9aa1ad" stroke-dasharray="5 4"/>
+    <text x="406" y="225" fill="#5b6270">잠금 대기 (A가 끝날 때까지 멈춤)</text>
+    <rect x="646" y="198" width="100" height="44" rx="6" fill="#2f5fd3"/><text x="696" y="225" fill="#fff">잠금 획득</text>
+    <rect x="750" y="198" width="150" height="44" rx="6" fill="#fdf0e3" stroke="#e07a1f"/><text x="825" y="218">커트라인 = 510(A)</text><text x="825" y="234">조건 불만족 → 0행</text>
+  </g>
+  <text x="900" y="268" text-anchor="end" font-size="13" font-weight="700" fill="#e07a1f">→ 409 NOT_QUALIFIED</text>
+
+  <line x1="642" y1="152" x2="642" y2="198" stroke="#282d35" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="30" y="345" font-size="12" fill="#5b6270">잠금이 없으면 A와 B가 같은 "옛 커트라인"을 동시에 읽고 둘 다 저장 → Top 10이 11명이 될 수 있다</text>
+</svg>

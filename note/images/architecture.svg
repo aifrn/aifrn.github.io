@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" fill="#282d35">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b6270"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" fill="#f3f4f6"/>
+  <text x="30" y="38" font-size="20" font-weight="700">Snake Game Web 전체 구조</text>
+
+  <!-- 브라우저 -->
+  <rect x="30" y="60" width="250" height="380" rx="14" fill="#fff" stroke="#282d35" stroke-width="2"/>
+  <text x="155" y="90" text-anchor="middle" font-size="16" font-weight="700">브라우저 (프런트엔드)</text>
+  <rect x="50" y="105" width="100" height="56" rx="8" fill="#e3ecfd" stroke="#2f5fd3"/>
+  <text x="100" y="128" text-anchor="middle" font-size="14" font-weight="700">PC</text>
+  <text x="100" y="148" text-anchor="middle" font-size="12" fill="#5b6270">방향키</text>
+  <rect x="160" y="105" width="100" height="56" rx="8" fill="#e3ecfd" stroke="#2f5fd3"/>
+  <text x="210" y="128" text-anchor="middle" font-size="14" font-weight="700">스마트폰</text>
+  <text x="210" y="148" text-anchor="middle" font-size="12" fill="#5b6270">터치 방향 버튼</text>
+  <g font-size="13">
+    <rect x="50" y="180" width="210" height="38" rx="6" fill="#f3f4f6"/><text x="62" y="204">React 화면 S1 ~ S4</text>
+    <rect x="50" y="228" width="210" height="38" rx="6" fill="#f3f4f6"/><text x="62" y="252">Canvas 게임판 (20 × 20)</text>
+    <rect x="50" y="276" width="210" height="38" rx="6" fill="#f3f4f6"/><text x="62" y="300">sessionStorage (화면 간 상태)</text>
+    <rect x="50" y="324" width="210" height="38" rx="6" fill="#f3f4f6"/><text x="62" y="348">fetch()로 API 호출</text>
+    <rect x="50" y="372" width="210" height="38" rx="6" fill="#f3f4f6"/><text x="62" y="396">Tailwind CSS 반응형 레이아웃</text>
+  </g>
+
+  <!-- Vercel -->
+  <rect x="340" y="60" width="320" height="380" rx="14" fill="#fff" stroke="#282d35" stroke-width="2"/>
+  <text x="500" y="90" text-anchor="middle" font-size="16" font-weight="700">Vercel (호스팅 · 백엔드)</text>
+  <rect x="358" y="102" width="284" height="252" rx="10" fill="none" stroke="#5b6270" stroke-dasharray="5 4"/>
+  <text x="372" y="122" font-size="12" fill="#5b6270">Next.js 16 앱 (App Router)</text>
+  <rect x="373" y="133" width="254" height="62" rx="8" fill="#e3ecfd" stroke="#2f5fd3"/>
+  <text x="385" y="156" font-size="14" font-weight="700">페이지 (React 컴포넌트)</text>
+  <text x="385" y="180" font-size="12" fill="#5b6270">/ · /play · /game-over · /ranking</text>
+  <rect x="373" y="208" width="254" height="134" rx="8" fill="#fdf0e3" stroke="#e07a1f"/>
+  <text x="385" y="231" font-size="14" font-weight="700">Route Handler (API)</text>
+  <g font-size="12" font-family="Consolas,'D2Coding',monospace">
+    <text x="385" y="255">POST /api/games</text>
+    <text x="385" y="276">GET  /api/scores</text>
+    <text x="385" y="297">POST /api/scores</text>
+    <text x="385" y="318">GET  /api/cron/cleanup-games</text>
+  </g>
+  <rect x="373" y="372" width="254" height="54" rx="8" fill="#f3f4f6" stroke="#5b6270"/>
+  <text x="385" y="395" font-size="14" font-weight="700">Vercel Cron</text>
+  <text x="385" y="415" font-size="12" fill="#5b6270">매일 18:00 UTC (한국 03:00)</text>
+  <line x1="500" y1="372" x2="500" y2="345" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Neon -->
+  <rect x="730" y="110" width="200" height="250" rx="14" fill="#fff" stroke="#282d35" stroke-width="2"/>
+  <text x="830" y="140" text-anchor="middle" font-size="16" font-weight="700">Neon Postgres</text>
+  <text x="830" y="160" text-anchor="middle" font-size="12" fill="#5b6270">(데이터베이스)</text>
+  <rect x="755" y="178" width="150" height="48" rx="8" fill="#e3ecfd" stroke="#2f5fd3"/>
+  <text x="830" y="207" text-anchor="middle" font-size="14" font-weight="700">games</text>
+  <rect x="755" y="238" width="150" height="48" rx="8" fill="#e3ecfd" stroke="#2f5fd3"/>
+  <text x="830" y="267" text-anchor="middle" font-size="14" font-weight="700">scores</text>
+  <text x="830" y="315" text-anchor="middle" font-size="12" fill="#5b6270">개발 DB / 운영 DB</text>
+  <text x="830" y="335" text-anchor="middle" font-size="12" fill="#5b6270">2개로 분리</text>
+
+  <!-- 화살표 -->
+  <line x1="282" y1="164" x2="370" y2="164" stroke="#5b6270" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="322" y="154" text-anchor="middle" font-size="11" fill="#5b6270">HTML·JS</text>
+  <line x1="282" y1="275" x2="370" y2="275" stroke="#5b6270" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="322" y="266" text-anchor="middle" font-size="12" fill="#5b6270">JSON</text>
+  <line x1="630" y1="262" x2="752" y2="245" stroke="#5b6270" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="690" y="240" text-anchor="middle" font-size="12" fill="#5b6270">SQL</text>
+</svg>

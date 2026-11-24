@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[강의 1] Claude Code 바이브코딩으로 스네이크 게임 웹앱 만들기</title>
+<style>
+  /* 전체 기본 스타일 */
+  body {
+    font-family: "Malgun Gothic", sans-serif;
+    background: #f2f4f8;
+    color: #222;
+    margin: 0;
+    padding: 32px 16px;
+    line-height: 1.6;
+  }
+  .page { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 12px; }
+  .intro .tip { background: white; }
+
+  /* 목차 상자 */
+  .toc {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  .toc h2 { font-size: 18px; margin: 0 0 8px; }
+  .toc ul { margin: 0; padding-left: 4px; list-style: none; }
+  .toc a { color: #0b57d0; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc_buttons { margin-top: 10px; }
+  .toc_buttons button {
+    font: inherit; font-size: 13px; padding: 4px 10px; margin-right: 6px;
+    border: 1px solid #ccc; border-radius: 6px; background: #fafafa; cursor: pointer;
+  }
+
+  /* 단계별 접기/펼치기 상자 */
+  details {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+
+  /* 제목 왼쪽의 작은 화살표 (닫힘: 오른쪽, 열림: 아래쪽) */
+  .arrow {
+    flex-shrink: 0;
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 9px solid #666;
+    transition: transform 0.2s;
+  }
+  details[open] .arrow { transform: rotate(90deg); }
+
+  .content { padding: 0 24px 20px; border-top: 1px solid #eee; }
+  .content h3 {
+    font-size: 16px;
+    margin: 22px 0 8px;
+    padding-left: 8px;
+    border-left: 4px solid #000;
+  }
+  .text { white-space: pre-wrap; margin: 8px 0; }
+  pre {
+    background: #1e1e1e;
+    color: #f5f5f5;
+    padding: 12px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  /* 본문 속 짧은 코드 */
+  code { font-family: Consolas, "D2Coding", monospace; }
+  .text code, .tip code, td code, th code {
+    background: #eef0f4; padding: 1px 5px; border-radius: 4px; font-size: 0.92em;
+  }
+  .content a, .intro a { color: #0b57d0; word-break: break-all; }
+
+  /* 표 */
+  .table_wrap { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #e2e4e8; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6f7f9; }
+
+  /* 팁 상자 */
+  .tip {
+    white-space: pre-wrap;
+    background: #f6f8fc;
+    border-left: 4px solid #0b57d0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0;
+  }
+
+  /* 그림 */
+  figure { margin: 12px 0; text-align: center; }
+  figure img { max-width: 100%; height: auto; border: 1px solid #eee; border-radius: 8px; }
+  figcaption { font-size: 13px; color: #666; }
+
+  /* 인쇄할 때는 모든 단계를 펼침 */
+  @media print {
+    body { background: white; padding: 0; }
+    details, .toc { box-shadow: none; border: 1px solid #ddd; }
+    .toc_buttons { display: none; }
+  }
+  /* 초기화면으로 돌아가기 링크 */
+  .back_link { display: inline-block; margin-bottom: 16px; color: #0b57d0; text-decoration: none; font-weight: bold; }
+  .back_link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- 초기화면으로 돌아가기 -->
+  <a class="back_link" href="../index.html">← HOME으로 돌아가기</a>
+  <h1>[강의 1] Claude Code 바이브코딩으로 스네이크 게임 웹앱 만들기</h1>
+  <div class="intro">
+<div class="tip">따라하기 실습편. 코드를 직접 쓰지 않고 <strong>기획서 → 스토리보드 → 단계별 프롬프트</strong> 순서로 Claude Code에 일을 맡겨서, PC와 스마트폰에서 모두 되는 랭킹형 스네이크 게임을 만들고 배포합니다.
+더 깊은 기술 내용(Next.js, React, SQL, 반응형 등)은 <a href="lecture2_tech_deep_dive.html" target="_blank">강의 2: 기술 심화편</a>에서 다룹니다.</div>
+  </div>
+
+  <nav class="toc">
+    <h2>목차</h2>
+    <ul>
+      <li><a href="#step0" data-step="step0">0. 이 강의에서 만드는 것</a></li>
+<li><a href="#step1" data-step="step1">1. 준비물과 환경 설정</a></li>
+<li><a href="#step2" data-step="step2">2. 바이브코딩과 Claude Code 기본기</a></li>
+<li><a href="#step3" data-step="step3">3. 기획안(PRD) 작성법</a></li>
+<li><a href="#step4" data-step="step4">4. 스토리보드 작성법</a></li>
+<li><a href="#step5" data-step="step5">5. 실습 0단계: 프로젝트 만들기</a></li>
+<li><a href="#step6" data-step="step6">6. 실습 1단계: 화면 뼈대와 라우팅</a></li>
+<li><a href="#step7" data-step="step7">7. 실습 2단계: 게임 로직과 게임 화면</a></li>
+<li><a href="#step8" data-step="step8">8. 실습 3단계: DB와 API 만들기</a></li>
+<li><a href="#step9" data-step="step9">9. 실습 4단계: 화면 분기 연결과 테스트</a></li>
+<li><a href="#step10" data-step="step10">10. 실습 5단계: Vercel 배포와 자동 정리(Cron)</a></li>
+<li><a href="#step11" data-step="step11">11. 문제가 생겼을 때 쓰는 프롬프트 모음</a></li>
+<li><a href="#step12" data-step="step12">12. 마무리 체크리스트와 과제</a></li>
+    </ul>
+    <div class="toc_buttons">
+      <button type="button" id="open_all">모두 펼치기</button>
+      <button type="button" id="close_all">모두 접기</button>
+    </div>
+  </nav>
+
+<details id="step0">
+<summary><span class="arrow"></span>0. 이 강의에서 만드는 것</summary>
+<div class="content">
+<div class="text"><strong>Snake Game Web</strong>: 브라우저에서 바로 하는 클래식 스네이크 게임입니다. Top 10 랭킹이 있습니다.</div>
+<div class="table_wrap"><table>
+<tr><th>화면</th><th>경로</th><th>하는 일</th></tr>
+<tr><td>S1 시작 화면</td><td><code>/</code></td><td>[게임 시작], [랭킹 보기]</td></tr>
+<tr><td>S2 게임 플레이</td><td><code>/play</code></td><td>Canvas 게임판, 점수, PC 방향키 / 모바일 방향 버튼</td></tr>
+<tr><td>S3 이름 입력</td><td><code>/game-over</code></td><td>Top 10에 들었을 때만 이름 등록</td></tr>
+<tr><td>S4 랭킹 화면</td><td><code>/ranking</code></td><td>Top 10 목록, 방금 등록한 기록 강조</td></tr>
+</table></div>
+<figure><img src="images/storyboard_flow.png" alt="화면 흐름"><figcaption>화면 흐름</figcaption></figure>
+<div class="text">완성된 결과물의 구조는 아래와 같습니다. 지금은 몰라도 됩니다. 실습이 끝나면 이 그림이 그대로 이해됩니다.</div>
+<figure><img src="images/architecture.svg" alt="전체 구조"><figcaption>전체 구조</figcaption></figure>
+<h3>강의 진행 방식</h3>
+<figure><img src="images/vibe-loop.svg" alt="바이브코딩 작업 순환"><figcaption>바이브코딩 작업 순환</figcaption></figure>
+<div class="text">1. 사람이 <strong>무엇을</strong> 만들지 정합니다. 기획서와 스토리보드가 여기에 해당합니다.
+2. Claude Code가 <strong>어떻게</strong> 만들지 정하고 코드를 씁니다.
+3. 사람이 <strong>실행해서 확인</strong>하고, 다음 단계 프롬프트를 줍니다.</div>
+<div class="tip">💡 이 강의의 핵심 메시지: <strong>"좋은 프롬프트는 좋은 기획서에서 나온다."</strong> 프롬프트를 잘 쓰는 요령보다, AI가 헷갈리지 않을 만큼 명확한 기획서를 먼저 만드는 것이 훨씬 중요합니다.</div>
+</div>
+</details>
+<details id="step1">
+<summary><span class="arrow"></span>1. 준비물과 환경 설정</summary>
+<div class="content">
+<div class="table_wrap"><table>
+<tr><th>준비물</th><th>용도</th><th>확인 방법</th></tr>
+<tr><td>Node.js 22 이상 (LTS 권장)</td><td>Next.js 실행</td><td><code>node -v</code></td></tr>
+<tr><td>Claude Code</td><td>AI 코딩 에이전트</td><td><code>claude --version</code></td></tr>
+<tr><td>VS Code (선택)</td><td>코드 보기, 터미널</td><td>Claude Code 확장 설치 가능</td></tr>
+<tr><td>Vercel 계정</td><td>배포·DB 연결</td><td><a href="https://vercel.com" target="_blank">https://vercel.com</a> 가입</td></tr>
+<tr><td>웹 브라우저 (Chrome 권장)</td><td>실행 확인, 모바일 화면 흉내</td><td>개발자 도구 <code>F12</code></td></tr>
+</table></div>
+<pre><code># Claude Code 설치 (공식 문서의 최신 설치 방법을 따르세요)
+npm install -g @anthropic-ai/claude-code
+
+# 작업 폴더 만들기
+mkdir snake-game-web
+cd snake-game-web
+
+# Claude Code 실행
+claude</code></pre>
+<div class="tip">⚠️ 폴더 이름과 경로에는 가급적 영어만 쓰세요. 한글·공백이 섞인 경로는 일부 도구에서 문제를 일으킵니다.</div>
+</div>
+</details>
+<details id="step2">
+<summary><span class="arrow"></span>2. 바이브코딩과 Claude Code 기본기</summary>
+<div class="content">
+<h3>2-1. 바이브코딩이란</h3>
+<div class="text">코드를 한 줄씩 쓰는 대신 <strong>자연어로 의도를 설명</strong>하고, AI가 만든 결과를 <strong>실행해 보면서</strong> 방향을 잡아 가는 개발 방식입니다. 운전으로 치면 사람은 목적지와 경로를 정하는 내비게이터이고, Claude Code는 운전석에 앉은 드라이버입니다.
+
+잘 되는 바이브코딩의 세 가지 습관:
+
+1. <strong>한 번에 한 단계만</strong> 시킨다. "다 만들어 줘"는 실패하기 쉽습니다.
+2. <strong>하지 말 것도 말한다.</strong> 예: "아직 DB는 만들지 마."
+3. <strong>매 단계 직접 실행해 본다.</strong> 확인하지 않은 코드 위에 다음 단계를 쌓지 않습니다.</div>
+<h3>2-2. 꼭 알아야 할 Claude Code 사용법</h3>
+<div class="table_wrap"><table>
+<tr><th>기능</th><th>사용법</th><th>언제 쓰나</th></tr>
+<tr><td>파일 참조</td><td>프롬프트에 <code>@docs/PRD-SnakeGame.md</code></td><td>기획서·코드를 콕 집어 읽힐 때</td></tr>
+<tr><td>이미지 첨부</td><td>이미지 파일을 터미널로 끌어다 놓기, 또는 경로 입력</td><td>스토리보드대로 화면을 만들 때</td></tr>
+<tr><td>플랜 모드</td><td><code>Shift + Tab</code>을 눌러 Plan mode로 전환</td><td>큰 작업 전에 계획만 먼저 받아 볼 때</td></tr>
+<tr><td>중단</td><td><code>Esc</code></td><td>엉뚱한 방향으로 갈 때 바로 멈춤</td></tr>
+<tr><td>되돌리기</td><td><code>Esc</code> 두 번</td><td>이전 대화 지점으로 되돌릴 때</td></tr>
+<tr><td>셸 명령</td><td><code>! npm run dev</code></td><td>대화창에서 바로 명령 실행</td></tr>
+<tr><td>프로젝트 메모</td><td><code>/init</code> → <code>CLAUDE.md</code> 생성</td><td>프로젝트 규칙을 매번 반복하지 않게</td></tr>
+<tr><td>메모리</td><td><code>/memory</code></td><td>개인·프로젝트 규칙 편집</td></tr>
+<tr><td>대화 정리</td><td><code>/clear</code>, <code>/context</code></td><td>단계가 바뀔 때, 대화가 길어졌을 때</td></tr>
+</table></div>
+<h3>2-3. 규칙 파일(CLAUDE.md) 먼저 만들기</h3>
+<div class="text">매번 "주석은 한국어로" 같은 말을 반복하지 않도록 규칙을 파일로 남깁니다. 이 프로젝트에서는 아래 같은 개인 규칙을 썼습니다(<code>~/.claude/CLAUDE.md</code>).</div>
+<pre><code>* 주석은 한국어로 작성
+* 변수명은 snake</code></pre>
+<div class="text">그래서 결과 코드에는 <code>game_id</code>, <code>high_score</code>, <code>handle_game_over</code>처럼 snake_case 이름과 한국어 주석이 일관되게 들어가 있습니다.</div>
+<div class="tip">📌 Next.js 16은 <code>next dev</code>를 실행하면 프로젝트에 <code>AGENTS.md</code>를 자동으로 만듭니다. 이 파일은 AI에게 "학습한 옛 Next.js 지식 말고 <code>node_modules/next/dist/docs/</code>의 최신 문서를 읽어라"라고 알려 줍니다. 지우지 말고 그대로 두세요.</div>
+</div>
+</details>
+<details id="step3">
+<summary><span class="arrow"></span>3. 기획안(PRD) 작성법</summary>
+<div class="content">
+<div class="text">PRD(Product Requirements Document)는 <strong>"무엇을, 어떤 규칙으로 만들지"</strong>를 적은 문서입니다. 바이브코딩에서 기획서는 곧 <strong>AI에게 주는 설계도</strong>입니다. 이 프로젝트의 실제 기획서는 <a href="https://github.com/aifrn/aifrn.github.io/blob/main/note/PRD-SnakeGame.md" target="_blank">docs/PRD-SnakeGame.md</a>입니다.</div>
+<h3>3-1. 기획서의 뼈대 (7개 장)</h3>
+<div class="table_wrap"><table>
+<tr><th>장</th><th>내용</th><th>이 프로젝트 예시</th></tr>
+<tr><td>1. 개요</td><td>서비스명, 대상 기기, 기술 스택, 고정한 결정</td><td>Next.js + Neon Postgres, 파일 저장 안 씀</td></tr>
+<tr><td>2. 핵심 규칙</td><td>게임·업무 규칙을 <strong>숫자로</strong></td><td>20×20칸, 150ms 시작, 5개마다 10ms 가속</td></tr>
+<tr><td>3. 데이터 정책</td><td>무엇을 저장·노출·검증하는지</td><td>동점은 선착순, 이름 5자, 빈 이름은 "무명씨"</td></tr>
+<tr><td>4. 화면 구성</td><td>화면 목록, 경로, UI 요소, 이동</td><td>S1~S4 표 + 화면 흐름도</td></tr>
+<tr><td>5. API·DB</td><td>테이블, API, 처리 순서, 오류 응답</td><td>games/scores 테이블, 3개 API</td></tr>
+<tr><td>6. 개발 단계</td><td>AI에게 줄 단계별 프롬프트</td><td>4단계 프롬프트</td></tr>
+<tr><td>7. 변경 이력</td><td>원안과 무엇이 바뀌었는지</td><td>검토 후 고친 16개 항목</td></tr>
+</table></div>
+<h3>3-2. 좋은 기획서의 6원칙</h3>
+<div class="text"><strong>① 모호한 말 대신 숫자로</strong></div>
+<div class="table_wrap"><table>
+<tr><th>❌ AI가 헷갈리는 표현</th><th>✅ 기획서 표현</th></tr>
+<tr><td>점점 빨라진다</td><td>초기 150ms마다 1칸 이동. 먹이 5개마다 10ms씩 빨라짐, 최소 60ms</td></tr>
+<tr><td>이름은 짧게</td><td>최대 5글자(한글 기준). 한글·영문·숫자만</td></tr>
+<tr><td>모바일도 지원</td><td>화면 폭 768px 미만에서 십자형 방향 버튼 4개, 버튼당 최소 56px</td></tr>
+</table></div>
+<div class="text"><strong>② 경계와 예외를 적는다.</strong> 동점이면? 기록이 0개면? 이름을 비우면? 0점이면? 같은 버튼을 두 번 누르면? AI는 적혀 있지 않은 예외를 제멋대로 처리합니다.
+
+<strong>③ 하지 않을 것을 적는다.</strong> "일시정지는 지원하지 않습니다", "CSV/JSON 파일 저장은 쓰지 않습니다(서버리스에서 사라지므로)".
+
+<strong>④ 이름을 통일한다.</strong> 화면은 S1~S4, 버튼은 <code>[게임 시작]</code>처럼 대괄호, JSON은 <code>gameId</code>, DB는 <code>game_id</code>. 같은 대상을 같은 이름으로 불러야 AI도, 사람도 헷갈리지 않습니다.
+
+<strong>⑤ 정해지지 않은 것은 "결정 필요"로 남긴다.</strong> 이 기획서 5-5의 "검토가 필요한 결정 사항" 체크리스트처럼, 모르는 것을 숨기지 말고 드러냅니다. README에 "적용한 기본값" 표로 결과를 남기면 나중에 추적하기 좋습니다.
+
+<strong>⑥ 변경 이력을 남긴다.</strong> 원안 → 수정본 사이에 무엇이 왜 바뀌었는지 적어 두면, 다음 대화에서도 AI가 맥락을 잃지 않습니다.</div>
+<h3>3-3. Claude와 함께 기획서 만들기 (프롬프트)</h3>
+<div class="text">기획서도 혼자 쓰지 않습니다. <strong>초안 → 검토 → 수정</strong> 3단계로 Claude와 함께 씁니다.
+
+<strong>[프롬프트 3-1] 초안 받기</strong></div>
+<pre><code>PC와 모바일 브라우저에서 하는 클래식 스네이크 게임 웹 서비스를 만들려고 해.
+Top 10 랭킹이 있고, 화면은 시작 / 게임 / 이름 입력 / 랭킹 4개야.
+Next.js와 Vercel로 배포할 거야.
+
+아래 목차로 기획서 초안을 마크다운으로 써 줘. 파일은 docs/PRD-SnakeGame.md.
+1. 프로젝트 개요 (표)
+2. 게임 플레이 정책 (규칙은 전부 숫자로)
+3. 랭킹 및 점수 기록 정책
+4. 화면 구성 및 플로우 (화면 ID S1~S4, 경로, UI 요소, 인터랙션 표)
+5. API 및 데이터베이스
+6. 개발 단계별 프롬프트
+아직 코드는 만들지 마.</code></pre>
+<div class="text"><strong>[프롬프트 3-2] 검토 받기: 모순·누락·모호함 찾기</strong> ← 가장 중요한 단계</div>
+<pre><code>@docs/PRD-SnakeGame.md 를 개발자 입장에서 검토해 줘.
+1) 서로 모순되는 내용 2) 정의되지 않은 예외 상황
+3) 숫자가 없어 구현자가 임의로 정해야 하는 부분
+4) Vercel 서버리스 환경에서 동작하지 않는 방식
+을 표로 정리하고, 각각 추천 수정안을 같이 적어 줘. 문서는 아직 고치지 마.</code></pre>
+<div class="text">이 프로젝트에서 실제로 이런 검토를 거쳐 찾아낸 문제들이 기획서 7장 "변경 이력"에 남아 있습니다. 예를 들면:</div>
+<div class="table_wrap"><table>
+<tr><th>원안의 문제</th><th>수정본</th></tr>
+<tr><td>이름 길이가 "3~5자 / 3자 이내 / VARCHAR(10)"로 세 군데가 서로 다름</td><td>한글 기준 최대 5글자, <code>VARCHAR(5)</code>로 통일</td></tr>
+<tr><td>"Vercel Postgres 또는 CSV/JSON 파일"</td><td>서버리스에선 파일이 사라지므로 Neon Postgres만 사용</td></tr>
+<tr><td>와이어프레임에 Pause 버튼이 있는데 규칙엔 없음</td><td>일시정지 미지원, 버튼 제거</td></tr>
+<tr><td>같은 점수를 두 번 보내면?</td><td><code>game_id</code>를 발급하고 UNIQUE로 한 번만 저장</td></tr>
+<tr><td>점수를 조작해서 보내면?</td><td>서버가 플레이 시간을 재서 너무 빠르면 거부</td></tr>
+</table></div>
+<div class="text"><strong>[프롬프트 3-3] 수정본 만들기</strong></div>
+<pre><code>방금 검토 결과 중 1, 2, 3, 5, 7번 수정안을 반영해서 기획서를 고쳐 줘.
+4번은 &quot;검토가 필요한 결정 사항&quot; 체크리스트로 남겨 줘.
+맨 끝에 &quot;변경 이력 (원안 대비)&quot; 표를 추가해 줘.</code></pre>
+<div class="tip">💡 <strong>기획 단계에서 30분 더 쓰면 개발 단계에서 3시간을 아낍니다.</strong> AI는 코드를 빨리 쓰지만, 잘못된 요구사항으로 빨리 쓴 코드는 다시 고쳐야 합니다.</div>
+</div>
+</details>
+<details id="step4">
+<summary><span class="arrow"></span>4. 스토리보드 작성법</summary>
+<div class="content">
+<div class="text">스토리보드는 <strong>화면을 그림으로 보여 주는 문서</strong>입니다. 기획서가 "규칙"이라면 스토리보드는 "생김새"입니다. 이 프로젝트의 스토리보드는 <code>docs/StoryBoard</code> 폴더에 있습니다.</div>
+<h3>4-1. 스토리보드 한 장에 들어갈 것</h3>
+<figure><img src="images/storyboard-anatomy.svg" alt="스토리보드 한 장의 구성"><figcaption>스토리보드 한 장의 구성</figcaption></figure>
+<div class="table_wrap"><table>
+<tr><th>구성</th><th>설명</th><th>팁</th></tr>
+<tr><td>① 화면 ID·이름·경로</td><td><code>S3 · 이름 입력 /game-over</code></td><td>기획서 4장의 표와 똑같은 이름 사용</td></tr>
+<tr><td>② 와이어프레임</td><td>실제 크기 비율의 화면 그림</td><td>실제 문구와 예시 값(450점, 980점)을 그대로</td></tr>
+<tr><td>③ 동작 노트</td><td>화면 아래 파란 상자</td><td>보이지 않는 규칙: 입력 제한, 이동, 예외</td></tr>
+<tr><td>기기별 화면</td><td>PC / 모바일 따로</td><td>화면이 달라지는 S2만 두 장</td></tr>
+<tr><td>화면 흐름도</td><td>화면 간 이동과 분기</td><td>마름모로 분기("Top 10 진입?") 표시</td></tr>
+</table></div>
+<h3>4-2. 이 프로젝트의 스토리보드</h3>
+<div class="text"><strong>화면 흐름도</strong>: 4개 화면, 분기 1개. S4로 들어오는 길은 3개이고 나가는 길은 [처음으로] 하나입니다.</div>
+<figure><img src="images/storyboard_flow.png" alt="화면 흐름"><figcaption>화면 흐름</figcaption></figure>
+<div class="text"><strong>S1 시작 화면</strong>: 제목과 버튼 2개만 있는 가장 단순한 화면입니다.</div>
+<figure><img src="images/storyboard_s1_start.png" alt="S1 시작 화면"><figcaption>S1 시작 화면</figcaption></figure>
+<div class="text"><strong>S2 게임 플레이 (PC)</strong>: 점수판 2칸, 20×20 격자, 조작 안내가 있습니다.</div>
+<figure><img src="images/storyboard_s2_play_pc.png" alt="S2 게임 플레이 PC"><figcaption>S2 게임 플레이 PC</figcaption></figure>
+<div class="text"><strong>S2 게임 플레이 (모바일)</strong>: 조작 안내 대신 십자형 방향 버튼이 나옵니다. 동작 노트에 "768px 미만에서만 표시", "버튼당 최소 56px"처럼 숫자가 들어가 있는 점에 주목하세요.</div>
+<figure><img src="images/storyboard_s2_play_mobile.png" alt="S2 게임 플레이 모바일"><figcaption>S2 게임 플레이 모바일</figcaption></figure>
+<div class="text"><strong>S3 이름 입력</strong></div>
+<figure><img src="images/storyboard_s3_name_input.png" alt="S3 이름 입력"><figcaption>S3 이름 입력</figcaption></figure>
+<div class="text"><strong>S4 랭킹 화면</strong>: 방금 등록한 기록이 강조됩니다.</div>
+<figure><img src="images/storyboard_s4_ranking.png" alt="S4 랭킹 화면"><figcaption>S4 랭킹 화면</figcaption></figure>
+<h3>4-3. 스토리보드 만드는 3가지 방법</h3>
+<div class="table_wrap"><table>
+<tr><th>방법</th><th>장점</th><th>단점</th></tr>
+<tr><td>종이·화이트보드에 손으로</td><td>가장 빠름, 아이디어 단계에 좋음</td><td>공유·수정이 불편</td></tr>
+<tr><td>Figma 등 디자인 도구</td><td>정확하고 협업이 쉬움</td><td>도구를 배워야 함</td></tr>
+<tr><td><strong>Claude에게 HTML로 그리게 하고 캡처</strong></td><td>기획서와 바로 일치, 수정이 쉬움</td><td>디자인 감각은 사람이 잡아야 함</td></tr>
+</table></div>
+<div class="text"><strong>[프롬프트 4-1] 기획서로 스토리보드 그리기</strong></div>
+<pre><code>@docs/PRD-SnakeGame.md 4장 화면 구성을 바탕으로 스토리보드를 만들어 줘.
+- docs/StoryBoard/storyboard.html 하나에 S1, S2(PC), S2(모바일), S3, S4, 화면 흐름도를 그려 줘.
+- 각 화면은 실제 크기 비율의 흰 카드 와이어프레임 + 아래에 파란 테두리 &quot;동작 노트&quot; 상자.
+- 예시 값: 점수 450점, High Score 980점, 랭킹 10명(이름 한글).
+- 색: 글자 #282d35, 주색 #2f5fd3, 먹이 #e07a1f, 배경 #f3f4f6. 제목 글꼴은 Black Han Sans.
+- 화면 흐름도는 Top 10 진입 여부를 마름모 분기로 그려 줘.</code></pre>
+<div class="text">브라우저로 열어 확인한 뒤, 화면별로 캡처해 <code>S1 · 시작 화면.png</code>처럼 저장합니다.
+
+<strong>[프롬프트 4-2] 스토리보드와 기획서 맞추기</strong></div>
+<pre><code>@docs/StoryBoard 의 이미지들과 @docs/PRD-SnakeGame.md 를 비교해서
+서로 다른 부분(버튼 이름, 문구, 있는/없는 요소)을 표로 정리해 줘.</code></pre>
+<div class="tip">💡 이 프로젝트에서도 원안 와이어프레임에는 Pause 버튼, 여러 개의 먹이, [다시 시작] 버튼이 있었지만 기획서와 맞지 않아 모두 정리됐습니다(기획서 7장). <strong>스토리보드와 기획서가 다르면 AI는 둘 중 아무거나 따릅니다.</strong></div>
+<h3>4-4. 색상 토큰 정하기</h3>
+<div class="text">스토리보드에서 쓴 색을 이름 붙여 정리해 두면, 나중에 코드에 그대로 옮길 수 있습니다. 실제로 이 프로젝트의 <code>app/globals.css</code>에는 스토리보드 색이 토큰으로 들어갔습니다.</div>
+<div class="table_wrap"><table>
+<tr><th>토큰</th><th>값</th><th>쓰임</th></tr>
+<tr><td>ink</td><td><code>#282d35</code></td><td>글자, 테두리, 뱀 몸통</td></tr>
+<tr><td>primary</td><td><code>#2f5fd3</code></td><td>주 버튼, 뱀 머리</td></tr>
+<tr><td>highlight</td><td><code>#e3ecfd</code></td><td>내 기록 강조 배경</td></tr>
+<tr><td>page</td><td><code>#f3f4f6</code></td><td>페이지 배경</td></tr>
+<tr><td>muted</td><td><code>#5b6270</code></td><td>보조 문구</td></tr>
+<tr><td>food</td><td><code>#e07a1f</code></td><td>먹이</td></tr>
+</table></div>
+</div>
+</details>
+<details id="step5">
+<summary><span class="arrow"></span>5. 실습 0단계: 프로젝트 만들기</summary>
+<div class="content">
+<h3>목표</h3>
+<div class="text">빈 폴더에 Next.js + Tailwind CSS 프로젝트를 만들고, 기획서와 스토리보드를 넣어 둡니다.</div>
+<h3>준비</h3>
+<div class="text"><code>docs/PRD-SnakeGame.md</code>와 <code>docs/StoryBoard/*.png</code>를 프로젝트 폴더에 복사합니다.</div>
+<h3>프롬프트</h3>
+<pre><code>이 폴더에 Next.js 최신 버전 프로젝트를 만들어 줘.
+- JavaScript (TypeScript 안 씀), App Router, Tailwind CSS 4
+- src 폴더 없이 루트에 app/ 폴더
+- ESLint는 빼 줘
+- 패키지 이름은 snake-game-web
+docs 폴더는 건드리지 마. 다 만들면 npm run dev로 뜨는지 확인해 줘.</code></pre>
+<h3>확인</h3>
+<pre><code>npm run dev</code></pre>
+<div class="text">브라우저에서 <a href="http://localhost:3000" target="_blank">http://localhost:3000</a> 이 열리면 성공입니다.
+
+이어서 규칙 파일을 만듭니다.</div>
+<pre><code>/init</code></pre>
+<div class="text">생성된 <code>CLAUDE.md</code>에 아래를 덧붙이도록 시킵니다.</div>
+<pre><code>CLAUDE.md에 다음 규칙을 추가해 줘:
+- 기획서는 docs/PRD-SnakeGame.md, 스토리보드는 docs/StoryBoard 를 기준으로 한다.
+- 주석은 한국어, 변수·함수 이름은 snake_case.
+- 기획서와 다르게 구현해야 할 때는 먼저 나에게 물어본다.</code></pre>
+</div>
+</details>
+<details id="step6">
+<summary><span class="arrow"></span>6. 실습 1단계: 화면 뼈대와 라우팅</summary>
+<div class="content">
+<h3>목표</h3>
+<div class="text">4개 화면과 버튼 이동만 먼저 만듭니다. 게임과 DB는 아직 만들지 않습니다.</div>
+<h3>프롬프트</h3>
+<pre><code>@docs/PRD-SnakeGame.md 4장과 @docs/StoryBoard 이미지들을 보고
+Next.js App Router와 Tailwind로 /, /play, /game-over, /ranking 4개 화면을 만들어 줘.
+
+- 기획서 4장 표대로 버튼 이동을 연결해 줘.
+- 스토리보드의 색을 Tailwind @theme 토큰으로 globals.css에 정의해 줘
+  (ink, primary, primary-dark, highlight, page, muted, food).
+- 제목 글꼴은 Black Han Sans, 본문은 Noto Sans KR (next/font/google).
+- 모든 화면은 흰 카드(둥근 모서리, 진한 테두리) 안에 넣고, 카드 최대 너비 480px로 가운데 정렬.
+- 공통 카드는 components/Card.js, 버튼 스타일(높이 56px)은 components/buttons.js로 분리.
+- 아직 게임 로직과 DB는 만들지 마. /play에는 &quot;게임판 자리&quot; 상자만, /ranking에는 예시 데이터 3줄만.</code></pre>
+<div class="tip">💡 플랜 모드(<code>Shift + Tab</code>)로 먼저 계획을 받아 보고, 파일 목록이 맞으면 실행시키세요.</div>
+<h3>생성되는 주요 파일</h3>
+<pre><code>app/
+  layout.js          ← 글꼴, 공통 배경, 가운데 정렬 틀
+  globals.css        ← 색상 토큰 (@theme)
+  page.js            ← S1
+  play/page.js       ← S2
+  game-over/page.js  ← S3
+  ranking/page.js    ← S4
+components/
+  Card.js, buttons.js</code></pre>
+<h3>확인</h3>
+<div class="text">☐ <code>/</code>에서 [게임 시작] → <code>/play</code>, [랭킹 보기] → <code>/ranking</code>
+☐ <code>/ranking</code>의 [처음으로] → <code>/</code>
+☐ 브라우저 개발자 도구(<code>F12</code>) → 기기 모드(<code>Ctrl + Shift + M</code>)로 iPhone 크기에서 보기</div>
+<h3>자주 하는 수정 프롬프트</h3>
+<pre><code>S1 화면이 스토리보드보다 제목이 작아. 스토리보드 이미지 @&quot;docs/StoryBoard/S1 · 시작 화면.png&quot; 와
+비교해서 제목 크기, 줄바꿈, 버튼 간격을 맞춰 줘.</code></pre>
+</div>
+</details>
+<details id="step7">
+<summary><span class="arrow"></span>7. 실습 2단계: 게임 로직과 게임 화면</summary>
+<div class="content">
+<h3>목표</h3>
+<div class="text"><code>/play</code>에 실제로 움직이는 Canvas 스네이크 게임을 만듭니다. 이번 강의에서 가장 재미있는 단계입니다.</div>
+<h3>프롬프트</h3>
+<pre><code>/play에 Canvas 스네이크 게임을 기획서 2장 규칙대로 구현해 줘.
+
+[규칙]
+- 20×20칸, 시작 길이 3, 가운데에서 오른쪽으로 이동
+- 먹이는 항상 1개, 뱀이 없는 빈칸에 무작위 생성
+- 먹이 1개 +10점, 길이 +1
+- 150ms마다 1칸, 먹이 5개마다 10ms 빨라짐, 최소 60ms
+- 반대 방향 입력은 무시, 입력은 최대 2개까지 줄 세우고 1칸 이동마다 1개씩 반영
+- 벽이나 자기 몸에 부딪히면 게임 오버
+- 진입 후 3·2·1 카운트다운 뒤 자동 시작, 일시정지 없음
+
+[화면]
+- 스토리보드 S2(PC)·S2(모바일) 그대로: Score / High Score(1위) 점수판, 격자 게임판
+- 게임판은 화면 폭에 맞춰 줄이고 최대 400px (칸당 20px). 레티나 화면에서도 선명하게
+- PC: 방향키, 게임 중 방향키로 페이지가 스크롤되지 않게
+- 768px 미만: 게임판 아래 십자형 방향 버튼 4개(최소 56px), 게임 중 화면 확대 방지
+
+[구조]
+- 정책 숫자는 lib/game_rules.js 상수로
+- 게임 규칙(이동·충돌·먹이·입력 버퍼)은 화면과 분리된 순수 함수로 lib/snake_logic.js에
+- Canvas 그리기와 입력 처리는 components/SnakeGame.js
+- 게임 오버가 되면 최종 점수를 on_game_over 콜백으로 넘겨 줘. 아직 DB와 화면 이동은 하지 마.</code></pre>
+<div class="tip">💡 <strong>"규칙은 순수 함수로 분리"</strong>라는 한 줄이 중요합니다. 이렇게 시키면 화면 없이도 테스트할 수 있는 코드가 나오고, 나중에 서버(점수 검증)에서도 같은 규칙을 재사용할 수 있습니다.</div>
+<h3>이렇게 동작합니다</h3>
+<figure><img src="images/game-loop.svg" alt="게임 루프"><figcaption>게임 루프</figcaption></figure>
+<h3>확인</h3>
+<div class="text">☐ 3·2·1 뒤에 뱀이 오른쪽으로 움직인다
+☐ 먹이를 먹으면 10점씩 오르고 길어진다
+☐ 오른쪽으로 가는 중 ←를 눌러도 죽지 않는다
+☐ ↑ ← 를 아주 빠르게 연달아 눌러도 반대 방향으로 죽지 않는다 (입력 버퍼)
+☐ 개발자 도구의 모바일 모드에서 방향 버튼이 보이고, PC 크기에서는 사라진다
+☐ 방향키를 눌러도 페이지가 스크롤되지 않는다</div>
+<h3>자주 생기는 문제와 프롬프트</h3>
+<div class="table_wrap"><table>
+<tr><th>증상</th><th>프롬프트</th></tr>
+<tr><td>카운트다운이 두 번 돌거나 뱀이 2배로 빠름</td><td><code>개발 모드에서 useEffect가 두 번 실행돼서 타이머가 2개 도는 것 같아. 화면을 떠날 때 타이머를 정리하고, 재실행돼도 한 번만 돌게 고쳐 줘.</code></td></tr>
+<tr><td>휴대폰에서 게임판이 흐릿함</td><td><code>Canvas가 고해상도 화면에서 흐려. devicePixelRatio를 반영해서 선명하게 그려 줘.</code></td></tr>
+<tr><td>버튼을 길게 누르면 메뉴가 뜸</td><td><code>모바일 방향 버튼을 길게 누르면 복사 메뉴가 떠. 길게 누르기와 더블탭 확대를 막아 줘.</code></td></tr>
+<tr><td>꼬리 쪽으로 가면 죽음</td><td><code>뱀이 먹이를 안 먹고 움직일 때는 꼬리가 빠지니까, 방금 꼬리가 있던 칸으로는 이동할 수 있어야 해. 충돌 판정을 고쳐 줘.</code></td></tr>
+</table></div>
+</div>
+</details>
+<details id="step8">
+<summary><span class="arrow"></span>8. 실습 3단계: DB와 API 만들기</summary>
+<div class="content">
+<h3>목표</h3>
+<div class="text">점수를 저장할 데이터베이스(Neon Postgres)를 만들고, 게임 시작·랭킹 조회·점수 등록 API 3개를 만듭니다.</div>
+<h3>8-1. 왜 DB가 필요할까?</h3>
+<div class="text">Vercel 같은 <strong>서버리스</strong> 환경은 요청이 끝나면 서버가 사라질 수 있어서, 파일에 저장한 기록이 남지 않습니다. 그래서 기획서는 처음부터 "CSV/JSON 파일 저장은 쓰지 않는다"고 못 박았습니다.</div>
+<h3>8-2. DB 만들기 (Vercel + Neon)</h3>
+<div class="text"><strong>[프롬프트 8-1] DB 연결 준비</strong></div>
+<pre><code>이 프로젝트를 Vercel에 연결하고, Vercel Marketplace의 Neon Postgres를 무료 플랜으로 붙이고 싶어.
+개발용 DB(snake-game-dev-db, Development 환경)와 운영용 DB(snake-game-db, Production·Preview 환경)를
+따로 만들고 싶어. 필요한 vercel CLI 명령을 순서대로 알려 주고,
+내가 로그인해야 하는 단계는 내가 직접 실행할 수 있게 표시해 줘.</code></pre>
+<div class="text">Claude가 알려 주는 흐름은 대략 이렇습니다(실제 README 기준).</div>
+<pre><code>npx vercel login         # 브라우저 로그인 (직접 실행)
+npx vercel link          # 프로젝트 연결
+npx vercel integration add neon --billing-plan free_v3 --name snake-game-db -e production -e preview
+npx vercel integration add neon --billing-plan free_v3 --name snake-game-dev-db -e development</code></pre>
+<div class="tip">💡 로그인처럼 사람이 브라우저에서 해야 하는 명령은 Claude Code 대화창에서 <code>! npx vercel login</code>처럼 <code>!</code>를 붙여 직접 실행하면 됩니다.</div>
+<div class="text"><strong>[프롬프트 8-2] 환경변수 받기</strong></div>
+<pre><code>개발 DB 접속 정보는 .env.local, 운영 DB는 .env.prod.local로 받는 npm 스크립트(env:pull)를 만들어 줘.
+.env 파일들은 git에 올라가지 않게 .gitignore에 넣고, .env.example만 예시로 남겨 줘.</code></pre>
+<h3>8-3. 테이블과 API 만들기</h3>
+<div class="text"><strong>[프롬프트 8-3] 메인 프롬프트</strong></div>
+<pre><code>@docs/PRD-SnakeGame.md 5장대로 DB와 API를 만들어 줘.
+
+[DB]
+- 드라이버는 @neondatabase/serverless, 접속 정보는 DATABASE_URL 환경변수
+- 5-1의 games, scores 테이블과 인덱스를 db/schema.sql로 (여러 번 실행해도 안전하게 IF NOT EXISTS)
+- schema.sql을 DB에 적용하는 스크립트 scripts/apply_schema.mjs와 npm 스크립트
+  db:schema(개발 DB), db:schema:prod(운영 DB)
+- 파일에 저장하는 방식은 절대 쓰지 마
+
+[API] Next.js Route Handler로
+- POST /api/games : game_id 발급
+- GET  /api/scores : 5-3의 Top 10 SQL 그대로
+- POST /api/scores : 5-5 서버 처리 순서 1~8단계를 그대로.
+  플레이 시간 검증(5-4), game_id 중복 방지, 동시 등록 잠금(pg_advisory_xact_lock), 응답 코드 표 그대로
+- 모든 응답에 Cache-Control: no-store
+
+[구조]
+- DB 접근은 lib/score_store.js 한 곳에 모아 줘
+- DATABASE_URL이 없으면 개발 모드에서만 메모리 저장소로 동작(재시작 시 초기화), 운영에선 오류
+- 검증 함수(점수, 이름, game_id 형식, 최소 플레이 시간)는 lib/game_rules.js에 추가해서 화면과 같이 쓰게</code></pre>
+<h3>8-4. 만들어지는 데이터 구조</h3>
+<figure><img src="images/erd.svg" alt="ERD"><figcaption>ERD</figcaption></figure>
+<div class="text">- <strong>games</strong>: 게임을 시작할 때마다 한 줄. 서버 시계로 시작 시각을 남깁니다.
+- <strong>scores</strong>: Top 10에 든 기록만 한 줄. <code>game_id</code>가 UNIQUE라 같은 게임은 한 번만 저장됩니다.</div>
+<h3>8-5. 스키마 적용과 확인</h3>
+<pre><code>npm run env:pull     # .env.local, .env.prod.local 받기
+npm run db:schema    # 개발 DB에 테이블 만들기
+npm run dev</code></pre>
+<div class="text"><strong>[프롬프트 8-4] API 직접 두드려 보기</strong></div>
+<pre><code>개발 서버가 떠 있어. curl로 아래를 순서대로 실행해서 결과를 보여 줘.
+1) POST /api/games  2) GET /api/scores
+3) 방금 받은 gameId로 바로 POST /api/scores (100점) → TOO_FAST가 나와야 정상
+4) 이름에 특수문자를 넣어 INVALID_NAME 확인</code></pre>
+<h3>확인</h3>
+<div class="text">☐ <code>npm run db:schema</code> 실행 후 "테이블: games, scores"가 출력된다
+☐ <code>GET /api/scores</code>가 <code>{&quot;top10&quot;:[]}</code>를 돌려준다
+☐ 게임 시작 직후 높은 점수를 보내면 <code>TOO_FAST</code>로 거부된다</div>
+<div class="tip">💡 SQL을 한 줄도 직접 안 썼는데도 DB가 만들어졌습니다. 하지만 <strong>SQL이 무슨 뜻인지 모르면 AI가 틀렸을 때 알아챌 수 없습니다.</strong> 이 프로젝트의 SQL은 <a href="lecture2_tech_deep_dive.html" target="_blank">강의 2의 DB 장</a>에서 한 줄씩 해설합니다.</div>
+</div>
+</details>
+<details id="step9">
+<summary><span class="arrow"></span>9. 실습 4단계: 화면 분기 연결과 테스트</summary>
+<div class="content">
+<h3>목표</h3>
+<div class="text">게임 오버 후 Top 10 진입 여부에 따라 S3/S4로 보내고, S3 등록 후 S4에서 내 기록을 강조합니다. 그리고 자동 테스트를 만듭니다.</div>
+<h3>전체 흐름</h3>
+<figure><img src="images/score-sequence.svg" alt="요청 흐름"><figcaption>요청 흐름</figcaption></figure>
+<h3>프롬프트</h3>
+<pre><code>@docs/PRD-SnakeGame.md 5-5 &quot;S2 → S3 (클라이언트)&quot; 순서대로 화면을 연결해 줘.
+
+- S2 진입: POST /api/games로 gameId 받기(실패하면 1번 재시도, 그래도 실패면 게임은 진행)
+  + GET /api/scores로 High Score(1위 점수) 표시 → 그다음 카운트다운
+- 게임 오버: gameId·점수를 sessionStorage에 저장(URL에 점수 넣지 마)
+  → Top 10 다시 조회 → 진입이면 /game-over, 아니면 /ranking
+- S3: 이름 입력(한글 조합 중에도 5글자 제한이 깨지지 않게), [등록하기]/Enter, 중복 클릭 방지,
+  응답 코드별 화면 처리는 5-5의 &quot;응답과 화면 처리&quot; 표 그대로
+- S3에 점수 없이 직접 들어오면 S1로
+- S4: 방금 등록한 기록 강조 + &quot;방금 등록&quot; 뱃지, S2에서 바로 온 경우 &quot;내 점수: N점&quot;,
+  기록이 없으면 &quot;아직 기록이 없습니다&quot;
+- sessionStorage 읽기/쓰기와 fetch 호출은 lib/client_state.js로 모아 줘</code></pre>
+<h3>테스트 만들기</h3>
+<div class="text"><strong>[프롬프트 9-1] 자동 테스트</strong></div>
+<pre><code>Node 내장 테스트 러너(node:test)로 테스트를 만들어 줘. 추가 패키지는 설치하지 마.
+npm test로 tests/*.test.mjs가 돌게 해 줘.
+
+- tests/game_rules.test.mjs: 속도 규칙, 최소 플레이 시간 표(기획서 5-4), 이름 규칙,
+  Top 10 진입 판정(10위와 동점이면 탈락), 반대 방향 무시, 입력 버퍼, 빠른 ㄱ자 회전,
+  벽·몸통 충돌, 꼬리 칸 이동 허용
+- tests/api.test.mjs: 메모리 저장소로 API를 직접 호출해서
+  기록 0개, 동점 선착순, 빈 이름=무명씨, 같은 game_id 재전송(200), TOO_FAST,
+  GAME_EXPIRED, 10위 동점 409, 동시 등록 시 한 명만 저장, 입력 오류 코드, 저장소 오류 500</code></pre>
+<pre><code>npm test</code></pre>
+<div class="text">모든 테스트가 <code>pass</code>로 끝나야 합니다. 실패하면 이렇게 시킵니다.</div>
+<pre><code>npm test 결과에서 실패한 테스트를 보고, 테스트가 틀린 건지 코드가 틀린 건지 기획서 기준으로 판단해서
+고쳐 줘. 기획서와 다르게 고쳐야 한다면 먼저 물어봐.</code></pre>
+<h3>확인 (손으로 해 보기)</h3>
+<div class="text">☐ 0점으로 죽으면 바로 S4로 가고 "내 점수: 0점"이 보인다
+☐ 10점 이상이고 기록이 10개 미만이면 S3로 간다
+☐ 이름을 비우고 등록하면 "무명씨"로 저장된다
+☐ [등록하기]를 빠르게 여러 번 눌러도 한 번만 저장된다
+☐ S4에서 내 기록에 "방금 등록" 뱃지가 붙는다
+☐ 주소창에 <code>/game-over</code>를 직접 치면 S1로 돌아간다</div>
+</div>
+</details>
+<details id="step10">
+<summary><span class="arrow"></span>10. 실습 5단계: Vercel 배포와 자동 정리(Cron)</summary>
+<div class="content">
+<h3>10-1. 운영 DB 준비와 배포</h3>
+<pre><code>npm run db:schema:prod      # 운영 DB에 테이블 만들기
+npx vercel deploy --prod    # 운영 배포</code></pre>
+<div class="text"><strong>[프롬프트 10-1] 배포 점검</strong></div>
+<pre><code>운영 DB에 스키마를 적용하고 Vercel에 프로덕션 배포해 줘.
+배포가 끝나면 운영 주소에서 POST /api/games와 GET /api/scores가 정상인지 curl로 확인해 줘.</code></pre>
+<div class="text">배포 후에는 <strong>실제 스마트폰</strong>으로 운영 주소에 접속해 게임 → 등록 → 랭킹까지 해 봅니다.</div>
+<h3>10-2. 쌓이는 데이터 정리하기 (Vercel Cron)</h3>
+<div class="text">게임을 시작할 때마다 <code>games</code>에 한 줄씩 쌓입니다. 랭킹에 못 든 게임은 하루가 지나면 필요 없으므로 매일 자동으로 지웁니다.
+
+<strong>[프롬프트 10-2] Cron 만들기</strong></div>
+<pre><code>기획서 5-5 맨 아래의 games 정리 SQL을 Vercel Cron으로 매일 한국 시각 새벽 3시에 자동 실행하고 싶어.
+- GET /api/cron/cleanup-games Route Handler 추가
+- vercel.json에 cron 등록
+- CRON_SECRET 환경변수로 인증 (Authorization: Bearer 헤더). 비밀값이 없으면 항상 401
+- 비밀값 비교는 타이밍 공격에 안전한 방식으로
+- 같은 SQL을 db/cleanup.sql에도 남겨서 수동 실행도 가능하게
+- 인증 실패, 삭제 대상만 지우는지 테스트 추가</code></pre>
+<pre><code># CRON_SECRET 무작위 값 등록 (운영 환경)
+node -e &quot;process.stdout.write(require(&#x27;crypto&#x27;).randomBytes(32).toString(&#x27;hex&#x27;))&quot; | npx vercel env add CRON_SECRET production --sensitive</code></pre>
+<h3>10-3. DB 용량 확인</h3>
+<div class="text"><strong>[프롬프트 10-3]</strong></div>
+<pre><code>Neon 무료 플랜 용량이 걱정돼. DB 전체 크기, 테이블별 크기(데이터/인덱스), 행 수를 보여 주는
+scripts/db_usage.mjs와 npm 스크립트 db:usage, db:usage:prod를 만들어 줘.</code></pre>
+<h3>10-4. README 정리</h3>
+<pre><code>지금까지 만든 내용으로 README.md를 정리해 줘.
+기술 스택, 로컬 실행, DB 환경 분리 표, 배포 방법, Cron, 폴더 구조, 기획서 &quot;검토가 필요한 결정 사항&quot;에
+실제로 적용한 기본값 표를 넣어 줘.</code></pre>
+</div>
+</details>
+<details id="step11">
+<summary><span class="arrow"></span>11. 문제가 생겼을 때 쓰는 프롬프트 모음</summary>
+<div class="content">
+<h3>디버깅</h3>
+<pre><code>[증상] 모바일에서 방향 버튼을 누르면 화면이 살짝 확대돼.
+[기대] 확대 없이 방향만 바뀌어야 해.
+[환경] iPhone Safari, 운영 주소.
+원인을 먼저 설명하고, 고칠 파일과 방법을 제안해 줘. 내가 OK하면 고쳐.</code></pre>
+<div class="tip">증상 / 기대 / 환경 / "원인 먼저" — 이 4가지를 넣으면 엉뚱한 수정이 크게 줄어듭니다.</div>
+<h3>기획 변경</h3>
+<pre><code>랭킹을 Top 10에서 Top 20으로 바꾸고 싶어.
+먼저 @docs/PRD-SnakeGame.md 에서 바꿔야 할 곳을 모두 찾아서 고쳐 주고,
+그다음 코드·SQL·테스트에서 영향받는 곳 목록을 보여 줘. 코드는 내가 확인한 뒤에 고쳐.</code></pre>
+<div class="tip">규칙이 바뀌면 <strong>기획서부터</strong> 고칩니다. 코드만 고치면 다음 대화에서 AI가 옛 기획서를 보고 되돌려 놓을 수 있습니다.</div>
+<h3>코드 이해</h3>
+<pre><code>@lib/snake_logic.js 의 step 함수를 처음 배우는 사람에게 설명하듯 한 줄씩 설명해 줘.</code></pre>
+<h3>리뷰</h3>
+<pre><code>지금 프로젝트에서 기획서와 다르게 구현된 곳, 보안상 위험한 곳, 테스트가 빠진 곳을 찾아서 표로 보여 줘.
+고치지는 마.</code></pre>
+<h3>하지 말아야 할 프롬프트</h3>
+<div class="table_wrap"><table>
+<tr><th>❌ 나쁜 예</th><th>왜 나쁜가</th><th>✅ 고친 예</th></tr>
+<tr><td>"스네이크 게임 만들어 줘"</td><td>규칙·화면·저장 방식을 AI가 마음대로 정함</td><td>기획서를 주고 단계별로</td></tr>
+<tr><td>"안 돼, 고쳐 줘"</td><td>무엇이 안 되는지 모름</td><td>증상/기대/환경을 적기</td></tr>
+<tr><td>"다 알아서 해 줘, 배포까지"</td><td>중간 확인 없이 쌓여서 어디서 틀렸는지 모름</td><td>단계마다 실행 확인</td></tr>
+<tr><td>"버그 없게 해 줘"</td><td>확인할 기준이 없음</td><td>"이 경우들을 테스트로 만들어 줘"</td></tr>
+</table></div>
+</div>
+</details>
+<details id="step12">
+<summary><span class="arrow"></span>12. 마무리 체크리스트와 과제</summary>
+<div class="content">
+<h3>완성 체크리스트</h3>
+<div class="text">☐ 기획서에 규칙이 숫자로 적혀 있고, 변경 이력이 있다
+☐ 스토리보드에 화면 ID·와이어프레임·동작 노트·화면 흐름도가 있다
+☐ PC에서 방향키로, 스마트폰에서 방향 버튼으로 게임이 된다
+☐ Top 10 진입 시 이름을 등록하고 랭킹에서 강조된다
+☐ <code>npm test</code>가 모두 통과한다
+☐ 운영 주소에서 기록이 저장되고, 개발 DB와 운영 DB가 분리되어 있다
+☐ Cron이 매일 오래된 games를 지운다</div>
+<h3>과제</h3>
+<div class="text">1. <strong>(쉬움)</strong> 먹이를 먹을 때 게임판이 잠깐 반짝이는 효과를 추가하세요. 기획서 2장에 규칙을 먼저 추가하고 프롬프트를 쓰세요.
+2. <strong>(보통)</strong> 랭킹 화면에 "오늘의 Top 10" 탭을 추가하세요. 기획서 → 스토리보드 → 프롬프트 순서를 지키세요.
+3. <strong>(도전)</strong> 기획서의 "검토가 필요한 결정 사항" 중 <strong>금칙어 필터</strong>를 하나 골라 결정하고, 기획서 수정 → 구현 → 테스트까지 해 보세요.</div>
+<h3>다음 강의</h3>
+<div class="text">AI가 만든 코드가 <strong>왜 그렇게 생겼는지</strong> 궁금해졌다면 <a href="lecture2_tech_deep_dive.html" target="_blank">강의 2: 기술 심화편</a>으로 넘어가세요. Next.js, React, Tailwind, Canvas, Route Handler, PostgreSQL과 SQL, 반응형 웹까지 이 프로젝트의 코드를 기준으로 하나씩 설명합니다.</div>
+</div>
+</details>
+</div>
+
+<script>
+  // 목차를 클릭하면 해당 단계를 펼치고 그 위치로 이동
+  document.querySelectorAll(".toc a").forEach(function (toc_link) {
+    toc_link.addEventListener("click", function () {
+      const target_step = document.getElementById(toc_link.dataset.step);
+      target_step.open = true;
+    });
+  });
+
+  // 모두 펼치기 / 모두 접기
+  const all_steps = document.querySelectorAll("details");
+  document.getElementById("open_all").addEventListener("click", function () {
+    all_steps.forEach(function (step) { step.open = true; });
+  });
+  document.getElementById("close_all").addEventListener("click", function () {
+    all_steps.forEach(function (step) { step.open = false; });
+  });
+
+  // 인쇄 전에 모든 단계를 펼침
+  window.addEventListener("beforeprint", function () {
+    all_steps.forEach(function (step) { step.open = true; });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="380" viewBox="0 0 940 380" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" fill="#282d35">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#5b6270"/>
+    </marker>
+  </defs>
+  <rect width="940" height="380" fill="#f3f4f6"/>
+  <text x="30" y="38" font-size="20" font-weight="700">게임 루프: 입력과 이동을 분리한다</text>
+
+  <!-- 입력 -->
+  <rect x="30" y="70" width="190" height="70" rx="10" fill="#fff" stroke="#282d35" stroke-width="2"/>
+  <text x="125" y="98" text-anchor="middle" font-size="14" font-weight="700">입력</text>
+  <text x="125" y="120" text-anchor="middle" font-size="12" fill="#5b6270">방향키 · 터치 버튼</text>
+  <line x1="222" y1="105" x2="276" y2="105" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="280" y="70" width="250" height="70" rx="10" fill="#e3ecfd" stroke="#2f5fd3" stroke-width="2"/>
+  <text x="405" y="98" text-anchor="middle" font-size="14" font-weight="700" font-family="Consolas,monospace">enqueue_direction()</text>
+  <text x="405" y="120" text-anchor="middle" font-size="12" fill="#5b6270">반대·같은 방향 무시, 최대 2개 줄 세우기</text>
+  <rect x="580" y="78" width="150" height="54" rx="8" fill="#fff" stroke="#2f5fd3" stroke-dasharray="5 4"/>
+  <text x="655" y="100" text-anchor="middle" font-size="12">input_queue</text>
+  <text x="655" y="120" text-anchor="middle" font-size="12" font-family="Consolas,monospace">['up','left']</text>
+  <line x1="532" y1="105" x2="576" y2="105" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 루프 -->
+  <rect x="30" y="200" width="150" height="70" rx="10" fill="#282d35"/>
+  <text x="105" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">tick()</text>
+  <text x="105" y="252" text-anchor="middle" font-size="12" fill="#c9d3e6">한 칸 이동 시점</text>
+  <line x1="182" y1="235" x2="226" y2="235" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="230" y="200" width="190" height="70" rx="10" fill="#e3ecfd" stroke="#2f5fd3" stroke-width="2"/>
+  <text x="325" y="228" text-anchor="middle" font-size="14" font-weight="700" font-family="Consolas,monospace">step(state)</text>
+  <text x="325" y="250" text-anchor="middle" font-size="12" fill="#5b6270">입력 1개 반영·충돌·먹이</text>
+  <path d="M655 134 V170 H325 V196" fill="none" stroke="#2f5fd3" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="490" y="163" text-anchor="middle" font-size="11" fill="#2f5fd3">맨 앞 1개만 꺼냄</text>
+  <line x1="422" y1="235" x2="466" y2="235" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="470" y="200" width="170" height="70" rx="10" fill="#fff" stroke="#282d35" stroke-width="2"/>
+  <text x="555" y="228" text-anchor="middle" font-size="14" font-weight="700">Canvas 다시 그리기</text>
+  <text x="555" y="250" text-anchor="middle" font-size="12" fill="#5b6270">격자·먹이·몸통·머리</text>
+  <line x1="642" y1="235" x2="686" y2="235" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+  <polygon points="760,195 830,235 760,275 690,235" fill="#fdf0e3" stroke="#e07a1f" stroke-width="2"/>
+  <text x="760" y="240" text-anchor="middle" font-size="13" font-weight="700">is_over?</text>
+  <line x1="832" y1="235" x2="870" y2="235" stroke="#e07a1f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="850" y="226" text-anchor="middle" font-size="11" fill="#e07a1f">예</text>
+  <text x="905" y="230" text-anchor="middle" font-size="12" font-weight="700">게임</text>
+  <text x="905" y="246" text-anchor="middle" font-size="12" font-weight="700">오버</text>
+  <path d="M760 277 V330 H105 V274" fill="none" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="430" y="322" text-anchor="middle" font-size="12" fill="#5b6270">아니오 → setTimeout(tick, 150ms ~ 60ms)  먹이 5개마다 10ms 빨라짐</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" fill="#282d35">
+  <defs>
+    <pattern id="grid_pc" width="10" height="10" patternUnits="userSpaceOnUse" x="190" y="182">
+      <path d="M10 0H0V10" fill="none" stroke="#e6e8ec" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid_mobile" width="9" height="9" patternUnits="userSpaceOnUse" x="645" y="148">
+      <path d="M9 0H0V9" fill="none" stroke="#e6e8ec" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="540" fill="#f3f4f6"/>
+  <text x="30" y="38" font-size="20" font-weight="700">같은 코드, 다른 화면: S2 반응형 배치</text>
+
+  <!-- PC 브라우저 -->
+  <rect x="30" y="60" width="520" height="420" rx="10" fill="#fff" stroke="#282d35" stroke-width="2"/>
+  <rect x="30" y="60" width="520" height="28" rx="10" fill="#e6e8ec"/>
+  <rect x="30" y="78" width="520" height="10" fill="#e6e8ec"/>
+  <circle cx="48" cy="74" r="5" fill="#e07a1f"/><circle cx="64" cy="74" r="5" fill="#c9cdd4"/><circle cx="80" cy="74" r="5" fill="#c9cdd4"/>
+  <rect x="32" y="88" width="516" height="390" fill="#f3f4f6"/>
+  <rect x="150" y="100" width="280" height="370" rx="12" fill="#fff" stroke="#282d35" stroke-width="2"/>
+  <rect x="190" y="112" width="80" height="54" rx="6" fill="#fff" stroke="#282d35"/>
+  <text x="198" y="130" font-size="10" fill="#5b6270">Score</text><text x="198" y="155" font-size="17" font-weight="700">50</text>
+  <rect x="278" y="112" width="112" height="54" rx="6" fill="#fff" stroke="#282d35"/>
+  <text x="286" y="130" font-size="10" fill="#5b6270">High Score (1위)</text><text x="286" y="155" font-size="17" font-weight="700">980</text>
+  <rect x="190" y="182" width="200" height="200" fill="url(#grid_pc)" stroke="#282d35" stroke-width="2"/>
+  <rect x="260" y="282" width="30" height="10" fill="#282d35"/><rect x="290" y="282" width="10" height="10" rx="3" fill="#2f5fd3"/>
+  <circle cx="345" cy="227" r="4" fill="#e07a1f"/>
+  <text x="190" y="408" font-size="12">조작: 방향키 ↑ ↓ ← →</text>
+  <text x="190" y="428" font-size="10" fill="#5b6270">일시정지 없음 · 반대 방향 입력은 무시</text>
+  <line x1="150" y1="452" x2="430" y2="452" stroke="#2f5fd3" stroke-width="1.5"/>
+  <text x="290" y="466" text-anchor="middle" font-size="11" fill="#2f5fd3">카드 최대 너비 480px (max-w-[480px])</text>
+
+  <text x="290" y="508" text-anchor="middle" font-size="14" font-weight="700">PC · 768px 이상 (md:)</text>
+  <text x="290" y="528" text-anchor="middle" font-size="12" fill="#5b6270">조작 안내 보임 · 방향 버튼 숨김 · 칸당 20px</text>
+
+  <!-- 스마트폰 -->
+  <rect x="620" y="60" width="230" height="420" rx="28" fill="#282d35"/>
+  <rect x="630" y="76" width="210" height="388" rx="18" fill="#f3f4f6"/>
+  <rect x="636" y="86" width="198" height="370" rx="12" fill="#fff" stroke="#282d35" stroke-width="1.5"/>
+  <rect x="645" y="96" width="70" height="42" rx="5" fill="#fff" stroke="#282d35"/>
+  <text x="651" y="111" font-size="9" fill="#5b6270">Score</text><text x="651" y="131" font-size="14" font-weight="700">50</text>
+  <rect x="721" y="96" width="104" height="42" rx="5" fill="#fff" stroke="#282d35"/>
+  <text x="727" y="111" font-size="9" fill="#5b6270">High Score (1위)</text><text x="727" y="131" font-size="14" font-weight="700">980</text>
+  <rect x="645" y="148" width="180" height="180" fill="url(#grid_mobile)" stroke="#282d35" stroke-width="2"/>
+  <rect x="708" y="238" width="27" height="9" fill="#282d35"/><rect x="735" y="238" width="9" height="9" rx="3" fill="#2f5fd3"/>
+  <circle cx="789" cy="188" r="3.5" fill="#e07a1f"/>
+  <g fill="#fff" stroke="#282d35" stroke-width="1.5">
+    <rect x="718" y="340" width="34" height="34" rx="8"/>
+    <rect x="676" y="378" width="34" height="34" rx="8"/>
+    <rect x="760" y="378" width="34" height="34" rx="8"/>
+    <rect x="718" y="416" width="34" height="34" rx="8"/>
+  </g>
+  <g fill="none" stroke="#282d35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M729 361l6-6 6 6"/><path d="M696 389l-6 6 6 6"/><path d="M774 389l6 6-6 6"/><path d="M729 429l6 6 6-6"/>
+  </g>
+
+  <text x="735" y="508" text-anchor="middle" font-size="14" font-weight="700">스마트폰 · 768px 미만</text>
+  <text x="735" y="528" text-anchor="middle" font-size="12" fill="#5b6270">십자 방향 버튼(md:hidden) · 칸 크기 자동 축소</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" fill="#282d35">
+  <rect width="880" height="360" fill="#f3f4f6"/>
+  <text x="30" y="38" font-size="20" font-weight="700">테이블 관계도 (ERD)</text>
+
+  <!-- games -->
+  <rect x="40" y="70" width="320" height="130" rx="10" fill="#fff" stroke="#282d35" stroke-width="2"/>
+  <rect x="40" y="70" width="320" height="38" rx="10" fill="#282d35"/>
+  <rect x="40" y="96" width="320" height="12" fill="#282d35"/>
+  <text x="56" y="95" font-size="16" font-weight="700" fill="#fff">games</text>
+  <text x="344" y="95" text-anchor="end" font-size="12" fill="#c9d3e6">게임 시작 기록</text>
+  <g font-size="13" font-family="Consolas,'D2Coding',monospace">
+    <text x="56" y="140" font-weight="700">PK  id</text><text x="190" y="140">UUID</text>
+    <text x="56" y="178">started_at</text><text x="190" y="178">TIMESTAMPTZ</text>
+  </g>
+  <line x1="40" y1="155" x2="360" y2="155" stroke="#e6e8ec"/>
+
+  <!-- scores -->
+  <rect x="500" y="70" width="340" height="250" rx="10" fill="#fff" stroke="#282d35" stroke-width="2"/>
+  <rect x="500" y="70" width="340" height="38" rx="10" fill="#2f5fd3"/>
+  <rect x="500" y="96" width="340" height="12" fill="#2f5fd3"/>
+  <text x="516" y="95" font-size="16" font-weight="700" fill="#fff">scores</text>
+  <text x="824" y="95" text-anchor="end" font-size="12" fill="#e3ecfd">Top 10 진입 기록</text>
+  <g font-size="13" font-family="Consolas,'D2Coding',monospace">
+    <text x="516" y="140" font-weight="700">PK  id</text><text x="660" y="140">BIGSERIAL</text>
+    <text x="516" y="180" font-weight="700" fill="#e07a1f">FK  game_id</text><text x="660" y="180">UUID UNIQUE</text>
+    <text x="516" y="220">player_name</text><text x="660" y="220">VARCHAR(5)</text>
+    <text x="516" y="260">score</text><text x="660" y="260">INTEGER CHECK</text>
+    <text x="516" y="300">created_at</text><text x="660" y="300">TIMESTAMPTZ</text>
+  </g>
+  <g stroke="#e6e8ec">
+    <line x1="500" y1="158" x2="840" y2="158"/><line x1="500" y1="198" x2="840" y2="198"/>
+    <line x1="500" y1="238" x2="840" y2="238"/><line x1="500" y1="278" x2="840" y2="278"/>
+  </g>
+
+  <!-- 관계선: games.id (1) — scores.game_id (0..1) -->
+  <path d="M360 136 H430 V176 H500" fill="none" stroke="#e07a1f" stroke-width="2.5"/>
+  <line x1="372" y1="126" x2="372" y2="146" stroke="#e07a1f" stroke-width="2.5"/>
+  <line x1="380" y1="126" x2="380" y2="146" stroke="#e07a1f" stroke-width="2.5"/>
+  <line x1="484" y1="166" x2="484" y2="186" stroke="#e07a1f" stroke-width="2.5"/>
+  <circle cx="472" cy="176" r="6" fill="#fff" stroke="#e07a1f" stroke-width="2.5"/>
+  <text x="376" y="118" text-anchor="middle" font-size="12" fill="#e07a1f">1</text>
+  <text x="478" y="160" text-anchor="middle" font-size="12" fill="#e07a1f">0..1</text>
+
+  <g font-size="13">
+    <text x="40" y="240" font-weight="700">읽는 법</text>
+    <text x="40" y="264">• 게임 1개에 점수 기록은 없거나(0) 1개(1)</text>
+    <text x="40" y="288">• game_id가 UNIQUE라서 같은 게임은 두 번 저장 불가</text>
+    <text x="40" y="312">• REFERENCES games(id): 없는 게임으로 저장 불가</text>
+  </g>
+</svg>

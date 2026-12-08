@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>프로젝트 만들기와 배포 (Next.js + GitHub + Vercel) - 강의 자료</title>
+<style>
+  /* 전체 기본 */
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f2f4f8;
+    color: #222;
+    margin: 0;
+    padding: 32px 16px;
+    line-height: 1.7;
+  }
+  .page { max-width: 860px; margin: 0 auto; }
+  .back_link { display: inline-block; margin-bottom: 16px; color: #0b57d0; text-decoration: none; font-weight: bold; }
+  .back_link:hover { text-decoration: underline; }
+  h1 { font-size: 26px; line-height: 1.4; margin: 0 0 6px; }
+  .sub { color: #666; margin: 0 0 20px; }
+
+  /* 목차 */
+  .toc {
+    background: #fff; border-radius: 12px; padding: 16px 24px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  .toc h2 { font-size: 18px; margin: 0 0 8px; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc a { color: #0b57d0; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* 큰 제목 카드 (열기/닫기) */
+  details.step {
+    background: #fff; border-radius: 12px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  details.step > summary {
+    list-style: none; cursor: pointer; padding: 16px 20px;
+    font-size: 18px; font-weight: bold;
+    display: flex; align-items: center; gap: 12px;
+  }
+  details.step > summary::-webkit-details-marker { display: none; }
+  .arrow {
+    width: 0; height: 0;
+    border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+    border-left: 9px solid #666; transition: transform 0.2s;
+  }
+  details.step[open] > summary .arrow { transform: rotate(90deg); }
+  .content { padding: 0 24px 20px; border-top: 1px solid #eee; }
+  .content h3 { font-size: 16px; margin: 22px 0 8px; border-left: 4px solid #000; padding-left: 8px; }
+  .content a { color: #0b57d0; word-break: break-all; }
+  .content ol, .content ul { padding-left: 22px; }
+  .content li { margin-bottom: 4px; }
+
+  /* 코드 */
+  code { font-family: Consolas, "D2Coding", monospace; background: #f2f4f8; padding: 1px 6px; border-radius: 4px; font-size: 0.92em; }
+  .code-wrap { position: relative; margin: 8px 0 14px; }
+  .code-wrap pre {
+    margin: 0; background: #1e1e1e; color: #f5f5f5;
+    padding: 12px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.6;
+  }
+  .code-wrap pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .copy {
+    position: absolute; top: 8px; right: 8px;
+    border: 1px solid #555; background: #2d2d2d; color: #f5f5f5;
+    border-radius: 4px; padding: 2px 10px; font-size: 12px; cursor: pointer;
+  }
+  .copy:hover { background: #444; }
+
+  /* 버튼 이름 표시 */
+  .btn {
+    display: inline-block; padding: 0 6px; border: 1px solid #d0d4dc; border-radius: 4px;
+    background: #f6f7f9; font-size: 0.92em; white-space: nowrap;
+  }
+
+  /* [중요] / [참고] 박스 */
+  .note { border-left: 4px solid #0b57d0; background: #eef3ff; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0; }
+  .note.warn { border-color: #d4a72c; background: #fff8e1; }
+
+  /* 표 */
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 15px; }
+  th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #f6f7f9; }
+
+  /* 흐름 표시 */
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; font-size: 15px; }
+  .flow span { background: #f6f7f9; border: 1px solid #ddd; border-radius: 6px; padding: 4px 10px; }
+  .flow i { color: #888; font-style: normal; }
+
+  /* 점검표 */
+  ul.check { list-style: none; padding-left: 4px; }
+  ul.check input { margin-right: 8px; transform: scale(1.15); }
+
+  /* FAQ (카드 안의 작은 접기) */
+  .content details { border: 1px solid #e3e6ec; border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
+  .content details summary { cursor: pointer; font-weight: bold; }
+
+  footer { margin-top: 24px; color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+<a class="back_link" href="index.html">← 강의 목록으로</a>
+<h1>프로젝트 만들기와 배포<br>Next.js + GitHub + Vercel</h1>
+<p class="sub">전자책 쇼핑몰 만들기 실습 · 0번 강의 (다른 실습을 하기 전에 먼저 한다)</p>
+
+
+
+
+<!-- 0부 -->
+
+<nav class="toc">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#s0">시작 전에</a></li>
+    <li><a href="#s1">Next.js 프로젝트 만들기</a></li>
+    <li><a href="#s2">GitHub에 올리기</a></li>
+    <li><a href="#s3">Vercel에 배포하기</a></li>
+    <li><a href="#s4">Vercel CLI 연결하기</a></li>
+    <li><a href="#s5">자주 막히는 곳</a></li>
+    <li><a href="#s6">최종 점검표</a></li>
+  </ol>
+</nav>
+
+<details class="step" id="s0">
+<summary><span class="arrow"></span>0. 시작 전에</summary>
+<div class="content">
+<h3>이번 실습에서 하는 일</h3>
+<p>빈 Next.js 프로젝트를 만들어 내 컴퓨터에서 실행하고, GitHub에 올린 뒤 Vercel에 배포한다. 끝나면 <b>로컬 주소</b>와 <b>Vercel 주소</b> 두 곳에서 사이트가 열린다.</p>
+<div class="flow">
+  <span>프로젝트 만들기</span><i>→</i>
+  <span>npm run dev</span><i>→</i>
+  <span>GitHub에 올리기</span><i>→</i>
+  <span>Vercel 배포</span><i>→</i>
+  <span>vercel link</span>
+</div>
+
+<h3>준비물</h3>
+<ol class="steps">
+  <li><a href="https://nodejs.org/" target="_blank">Node.js</a> LTS 버전을 설치한다. 설치 후 터미널에서 버전이 나오는지 확인한다.
+<div class="code-wrap"><pre><code>node --version
+npm --version</code></pre></div>
+  </li>
+  <li><a href="https://git-scm.com/" target="_blank">Git</a>을 설치한다.</li>
+  <li><a href="https://github.com/" target="_blank">GitHub</a> 계정을 만든다.</li>
+  <li><a href="https://vercel.com/" target="_blank">Vercel</a>에 <b>GitHub 계정으로</b> 가입한다.</li>
+</ol>
+
+<h3>완성되면 생기는 주소</h3>
+<table>
+  <tr><th>구분</th><th>예시 주소</th></tr>
+  <tr><td>로컬 개발</td><td><code>http://localhost:3000</code></td></tr>
+  <tr><td>Vercel 배포</td><td><code>https://my-ebookshop.vercel.app</code></td></tr>
+</table>
+</div>
+</details>
+
+<details class="step" id="s1">
+<summary><span class="arrow"></span>1. Next.js 프로젝트 만들기</summary>
+<div class="content">
+<h3>1-1. 프로젝트 생성</h3>
+<ol class="steps">
+  <li>프로젝트를 둘 폴더(예: <code>C:\dev</code>)에서 터미널을 연다.</li>
+  <li>아래 명령을 실행한다. <code>my-ebookshop</code> 폴더가 새로 생긴다.
+<div class="code-wrap"><pre><code>npx create-next-app@latest my-ebookshop --yes</code></pre></div>
+  </li>
+  <li>설치가 끝나고 <code>Success!</code>가 나오면 완료다.</li>
+</ol>
+<div class="note"><strong>[참고]</strong> <code>--yes</code>는 기본 설정(TypeScript, Tailwind CSS, ESLint, App Router)을 묻지 않고 그대로 쓰라는 뜻이다. Git 저장소와 첫 커밋도 자동으로 만들어진다.</div>
+<div class="note warn"><strong>[중요]</strong> 이미 파일이 있는 폴더에서는 만들 수 없다. <b>새 폴더 이름</b>으로 만든다.</div>
+
+<h3>1-2. 내 컴퓨터에서 실행</h3>
+<ol class="steps">
+  <li>만든 폴더로 들어가 개발 서버를 켠다.
+<div class="code-wrap"><pre><code>cd my-ebookshop
+npm run dev</code></pre></div>
+  </li>
+  <li>브라우저에서 <code>http://localhost:3000</code>을 열어 Next.js 첫 화면이 보이는지 확인한다.</li>
+  <li>터미널에서 <span class="btn">Ctrl</span> + <span class="btn">C</span>를 누르면 서버가 꺼진다.</li>
+</ol>
+
+<h3>1-3. 첫 화면 문구 바꿔 보기</h3>
+<ol class="steps">
+  <li>개발 서버를 켠 상태에서 <code>app/page.tsx</code>를 연다.</li>
+  <li><code>&lt;h1&gt;</code> 안의 문구를 <code>나의 전자책 가게</code>로 바꾸고 저장한다.</li>
+  <li>브라우저가 새로고침 없이 바로 바뀌는지 확인한다.</li>
+</ol>
+</div>
+</details>
+
+<details class="step" id="s2">
+<summary><span class="arrow"></span>2. GitHub에 올리기</summary>
+<div class="content">
+<h3>2-1. 저장소 만들기</h3>
+<ol class="steps">
+  <li>GitHub 오른쪽 위 <span class="btn">+</span> → <span class="btn">New repository</span></li>
+  <li>Repository name: <code>my-ebookshop</code></li>
+  <li>Private를 고른다. README, .gitignore는 <b>추가하지 않는다</b> (이미 프로젝트에 있음).</li>
+  <li><span class="btn">Create repository</span></li>
+</ol>
+
+<h3>2-2. 코드 올리기</h3>
+<ol class="steps">
+  <li>1-3에서 바꾼 내용을 먼저 커밋한다.
+<div class="code-wrap"><pre><code>git add .
+git commit -m "첫 화면 문구 변경"</code></pre></div>
+  </li>
+  <li>저장소 주소를 연결하고 올린다. <code>내아이디</code>를 내 GitHub 아이디로 바꾼다.
+<div class="code-wrap"><pre><code>git remote add origin https://github.com/내아이디/my-ebookshop.git
+git branch -M main
+git push -u origin main</code></pre></div>
+  </li>
+  <li>GitHub 저장소 페이지를 새로고침해서 파일이 보이는지 확인한다.</li>
+</ol>
+<div class="note"><strong>[참고]</strong> 처음 올릴 때 GitHub 로그인 창이 뜨면 로그인한다.</div>
+</div>
+</details>
+
+<details class="step" id="s3">
+<summary><span class="arrow"></span>3. Vercel에 배포하기</summary>
+<div class="content">
+<h3>3-1. 프로젝트 가져오기</h3>
+<ol class="steps">
+  <li><a href="https://vercel.com/new" target="_blank">vercel.com/new</a>를 연다.</li>
+  <li><b>Import Git Repository</b>에서 <code>my-ebookshop</code> 옆의 <span class="btn">Import</span>를 누른다. (목록에 없으면 <span class="btn">Adjust GitHub App Permissions</span>로 저장소 접근을 허용한다)</li>
+  <li>설정은 바꾸지 않고 <span class="btn">Deploy</span>를 누른다.</li>
+  <li>1분 정도 지나 축하 화면이 나오면 완료다.</li>
+</ol>
+
+<h3>3-2. 내 주소 확인</h3>
+<ol class="steps">
+  <li>프로젝트 화면 → <b>Domains</b>에 보이는 <code>프로젝트이름.vercel.app</code> 주소를 연다.</li>
+  <li>"나의 전자책 가게"가 보이면 성공이다. 이 주소를 메모해 둔다. 다른 실습에서 계속 쓴다.</li>
+</ol>
+<div class="note"><strong>[참고]</strong> 같은 이름이 이미 있으면 <code>my-ebookshop-abc123.vercel.app</code>처럼 뒤에 글자가 붙는다. 이 강의의 예시 <code>https://my-ebookshop.vercel.app</code>를 내 주소로 바꿔 읽는다.</div>
+
+<h3>3-3. 자동 배포 확인</h3>
+<ol class="steps">
+  <li><code>app/page.tsx</code>의 문구를 한 번 더 바꾼다.</li>
+  <li>커밋하고 올린다.
+<div class="code-wrap"><pre><code>git add .
+git commit -m "첫 화면 문구 변경"
+git push</code></pre></div>
+  </li>
+  <li>Vercel 프로젝트의 <b>Deployments</b>에 새 배포가 자동으로 시작되는지 확인한다. 끝나면 Vercel 주소에도 반영된다.</li>
+</ol>
+<div class="note"><strong>[참고]</strong> <code>main</code>에 올리면 <b>운영(Production)</b> 배포가 된다. 다른 브랜치에 올리면 주소가 매번 바뀌는 <b>미리보기(Preview)</b> 배포가 된다.</div>
+</div>
+</details>
+
+<details class="step" id="s4">
+<summary><span class="arrow"></span>4. Vercel CLI 연결하기</summary>
+<div class="content">
+<h3>4-1. CLI 설치와 로그인</h3>
+<ol class="steps">
+  <li>터미널에서 Vercel CLI를 설치하고 로그인한다. 브라우저가 열리면 로그인을 마친다.
+<div class="code-wrap"><pre><code>npm install -g vercel
+vercel login</code></pre></div>
+  </li>
+</ol>
+
+<h3>4-2. 프로젝트 연결</h3>
+<ol class="steps">
+  <li>프로젝트 폴더에서 실행한다. 질문이 나오면 방금 배포한 <code>my-ebookshop</code> 프로젝트를 고른다.
+<div class="code-wrap"><pre><code>vercel link</code></pre></div>
+  </li>
+  <li>폴더에 <code>.vercel</code>이 생기면 연결된 것이다. 이제 <code>vercel env add</code> 같은 명령을 쓸 수 있다.</li>
+</ol>
+<div class="note"><strong>[참고]</strong> Vercel에 저장한 환경변수를 내 컴퓨터로 받을 때는 아래 명령을 쓴다.
+<div class="code-wrap"><pre><code>vercel env pull .env.local</code></pre></div>
+</div>
+</div>
+</details>
+
+<details class="step" id="s5">
+<summary><span class="arrow"></span>5. 자주 막히는 곳</summary>
+<div class="content">
+<details>
+  <summary>"npm run dev"를 하면 Missing script: "dev" 가 나와요</summary>
+  <p>Next.js 프로젝트 폴더가 아닌 곳에서 실행했다. <code>cd my-ebookshop</code>으로 들어간 뒤 실행한다. 폴더 안에 <code>package.json</code>이 있고, 그 안에 <code>"dev": "next dev"</code>가 있어야 한다.</p>
+</details>
+<details>
+  <summary>"Port 3000 is in use" 가 나와요</summary>
+  <p>다른 터미널에서 개발 서버가 이미 켜져 있다. 그 터미널에서 <span class="btn">Ctrl</span> + <span class="btn">C</span>로 끄거나, 안내된 다른 포트(예: 3001) 주소로 연다.</p>
+</details>
+<details>
+  <summary>"vercel"은 내부 또는 외부 명령이 아닙니다 라고 나와요</summary>
+  <p>CLI 설치 후 터미널을 <b>새로 열어야</b> 명령이 인식된다.</p>
+</details>
+<details>
+  <summary>git push에서 거부(rejected)돼요</summary>
+  <p>GitHub 저장소를 만들 때 README를 추가해 저장소가 비어 있지 않다. 저장소를 지우고 README 없이 다시 만드는 것이 가장 간단하다.</p>
+</details>
+<details>
+  <summary>로컬에서는 되는데 Vercel 배포가 실패해요</summary>
+  <p>Vercel의 <b>Deployments</b> → 실패한 배포 → <b>Build Logs</b>에서 빨간 오류를 확인한다. 배포 전에 내 컴퓨터에서 <code>npm run build</code>를 실행해 보면 같은 오류를 미리 볼 수 있다.</p>
+</details>
+</div>
+</details>
+
+<details class="step" id="s6">
+<summary><span class="arrow"></span>6. 최종 점검표</summary>
+<div class="content">
+<ul class="check">
+  <li><label><input type="checkbox"> <code>node --version</code>이 나온다</label></li>
+  <li><label><input type="checkbox"> <code>npm run dev</code> 후 <code>http://localhost:3000</code>이 열린다</label></li>
+  <li><label><input type="checkbox"> 코드를 고치면 브라우저에 바로 반영된다</label></li>
+  <li><label><input type="checkbox"> GitHub 저장소에 코드가 올라갔다</label></li>
+  <li><label><input type="checkbox"> <code>프로젝트이름.vercel.app</code> 주소에서 사이트가 열린다</label></li>
+  <li><label><input type="checkbox"> push하면 Vercel이 자동으로 다시 배포한다</label></li>
+  <li><label><input type="checkbox"> <code>vercel link</code>로 프로젝트를 연결했다</label></li>
+</ul>
+
+<div class="note"><strong>[다음 실습]</strong> <a href="social-login.html">소셜 로그인 키 발급하기</a> · <a href="toss-payments.html">결제 붙이기</a></div>
+</div>
+</details>
+
+<footer>
+  Next.js 공식 문서: <a href="https://nextjs.org/docs" target="_blank">nextjs.org/docs</a> · 화면 구성과 메뉴 이름은 바뀔 수 있다.
+</footer>
+</div>
+<script>
+  // 목차를 누르면 해당 카드를 연다
+  document.querySelectorAll('.toc a').forEach(function (toc_link) {
+    toc_link.addEventListener('click', function () {
+      var target_step = document.getElementById(toc_link.getAttribute('href').slice(1));
+      if (target_step) target_step.open = true;
+    });
+  });
+
+  // 주소에 #s3 처럼 카드 id가 붙어 있으면 그 카드를 열고 이동한다
+  function open_step_by_hash() {
+    var step_id = decodeURIComponent(location.hash.slice(1));
+    var target_step = step_id ? document.getElementById(step_id) : null;
+    if (target_step && target_step.tagName === 'DETAILS') {
+      target_step.open = true;
+      target_step.scrollIntoView();
+    }
+  }
+  open_step_by_hash();
+  window.addEventListener('hashchange', open_step_by_hash);
+
+  // 코드 블록마다 복사 버튼을 붙인다 (줄 끝의 # 주석은 빼고 복사)
+  document.querySelectorAll('.code-wrap').forEach(function (wrap) {
+    var copy_btn = document.createElement('button');
+    copy_btn.className = 'copy';
+    copy_btn.textContent = '복사';
+    copy_btn.addEventListener('click', function () {
+      var raw_text = wrap.querySelector('code').innerText;
+      var clean_text = raw_text.split('\n').map(function (line) {
+        return line.replace(/\s+#.*$/, '');
+      }).join('\n');
+      navigator.clipboard.writeText(clean_text).then(function () {
+        copy_btn.textContent = '복사됨';
+        setTimeout(function () { copy_btn.textContent = '복사'; }, 1500);
+      });
+    });
+    wrap.appendChild(copy_btn);
+  });
+</script>
+</body>
+</html>

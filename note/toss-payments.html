@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>결제 붙이기 (토스페이먼츠 테스트 결제) - 강의 자료</title>
+<style>
+  /* 전체 기본 */
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f2f4f8;
+    color: #222;
+    margin: 0;
+    padding: 32px 16px;
+    line-height: 1.7;
+  }
+  .page { max-width: 860px; margin: 0 auto; }
+  .back_link { display: inline-block; margin-bottom: 16px; color: #0b57d0; text-decoration: none; font-weight: bold; }
+  .back_link:hover { text-decoration: underline; }
+  h1 { font-size: 26px; line-height: 1.4; margin: 0 0 6px; }
+  .sub { color: #666; margin: 0 0 20px; }
+
+  /* 목차 */
+  .toc {
+    background: #fff; border-radius: 12px; padding: 16px 24px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  .toc h2 { font-size: 18px; margin: 0 0 8px; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc a { color: #0b57d0; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* 큰 제목 카드 (열기/닫기) */
+  details.step {
+    background: #fff; border-radius: 12px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  details.step > summary {
+    list-style: none; cursor: pointer; padding: 16px 20px;
+    font-size: 18px; font-weight: bold;
+    display: flex; align-items: center; gap: 12px;
+  }
+  details.step > summary::-webkit-details-marker { display: none; }
+  .arrow {
+    width: 0; height: 0;
+    border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+    border-left: 9px solid #666; transition: transform 0.2s;
+  }
+  details.step[open] > summary .arrow { transform: rotate(90deg); }
+  .content { padding: 0 24px 20px; border-top: 1px solid #eee; }
+  .content h3 { font-size: 16px; margin: 22px 0 8px; border-left: 4px solid #000; padding-left: 8px; }
+  .content a { color: #0b57d0; word-break: break-all; }
+  .content ol, .content ul { padding-left: 22px; }
+  .content li { margin-bottom: 4px; }
+
+  /* 코드 */
+  code { font-family: Consolas, "D2Coding", monospace; background: #f2f4f8; padding: 1px 6px; border-radius: 4px; font-size: 0.92em; }
+  .code-wrap { position: relative; margin: 8px 0 14px; }
+  .code-wrap pre {
+    margin: 0; background: #1e1e1e; color: #f5f5f5;
+    padding: 12px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.6;
+  }
+  .code-wrap pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .copy {
+    position: absolute; top: 8px; right: 8px;
+    border: 1px solid #555; background: #2d2d2d; color: #f5f5f5;
+    border-radius: 4px; padding: 2px 10px; font-size: 12px; cursor: pointer;
+  }
+  .copy:hover { background: #444; }
+
+  /* 버튼 이름 표시 */
+  .btn {
+    display: inline-block; padding: 0 6px; border: 1px solid #d0d4dc; border-radius: 4px;
+    background: #f6f7f9; font-size: 0.92em; white-space: nowrap;
+  }
+
+  /* [중요] / [참고] 박스 */
+  .note { border-left: 4px solid #0b57d0; background: #eef3ff; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0; }
+  .note.warn { border-color: #d4a72c; background: #fff8e1; }
+
+  /* 표 */
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 15px; }
+  th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #f6f7f9; }
+
+  /* 흐름 표시 */
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; font-size: 15px; }
+  .flow span { background: #f6f7f9; border: 1px solid #ddd; border-radius: 6px; padding: 4px 10px; }
+  .flow i { color: #888; font-style: normal; }
+
+  /* 점검표 */
+  ul.check { list-style: none; padding-left: 4px; }
+  ul.check input { margin-right: 8px; transform: scale(1.15); }
+
+  /* FAQ (카드 안의 작은 접기) */
+  .content details { border: 1px solid #e3e6ec; border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
+  .content details summary { cursor: pointer; font-weight: bold; }
+
+  footer { margin-top: 24px; color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+<a class="back_link" href="index.html">← 강의 목록으로</a>
+<h1>결제 붙이기<br>토스페이먼츠 테스트 결제</h1>
+<p class="sub">전자책 쇼핑몰 만들기 실습 · Next.js + 토스페이먼츠 결제위젯 + Vercel</p>
+
+
+
+
+<!-- 0부 -->
+
+<nav class="toc">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#s0">시작 전에</a></li>
+    <li><a href="#s1">Next.js 프로젝트 준비</a></li>
+    <li><a href="#s2">테스트 키 발급</a></li>
+    <li><a href="#s3">키 저장하기</a></li>
+    <li><a href="#s4">결제창 띄우기</a></li>
+    <li><a href="#s5">결제 승인하기</a></li>
+    <li><a href="#s6">테스트 결제와 취소</a></li>
+    <li><a href="#s7">자주 막히는 곳</a></li>
+    <li><a href="#s8">최종 점검표</a></li>
+  </ol>
+</nav>
+
+<details class="step" id="s0">
+<summary><span class="arrow"></span>0. 시작 전에</summary>
+<div class="content">
+<h3>이번 실습에서 하는 일</h3>
+<p>토스페이먼츠 <b>테스트 키</b>로 결제창을 띄우고, 결제를 <b>승인</b>하고, <b>취소</b>까지 해 본다. 테스트 환경이라 실제 돈은 나가지 않고, 사업자등록 없이 바로 할 수 있다.</p>
+<div class="flow">
+  <span>결제 버튼</span><i>→</i>
+  <span>결제위젯에서 결제</span><i>→</i>
+  <span>성공 페이지로 이동</span><i>→</i>
+  <span>서버가 승인 요청</span><i>→</i>
+  <span>결제 완료</span>
+</div>
+<div class="note warn"><strong>[중요]</strong> 결제위젯에서 결제만 하고 <b>승인 요청을 보내지 않으면 결제가 완료되지 않는다.</b> 승인은 반드시 서버에서 시크릿 키로 한다 (5부).</div>
+
+<h3>준비물</h3>
+<ul>
+  <li>Node.js (LTS 버전)</li>
+  <li>Next.js 프로젝트: 없으면 <b>1부</b>에서 연습용으로 새로 만든다. <a href="project-setup.html">0번 강의</a>를 했다면 그 프로젝트를 그대로 쓴다.</li>
+  <li>이메일 또는 토스 계정 (개발자센터 가입용)</li>
+</ul>
+
+<h3>이번 실습에서 쓰는 주소</h3>
+<table>
+  <tr><th>페이지</th><th>로컬 개발</th><th>Vercel 배포</th></tr>
+  <tr><td>결제 페이지</td><td><code>http://localhost:3000/checkout</code></td><td><code>https://my-ebookshop.vercel.app/checkout</code></td></tr>
+  <tr><td>성공 페이지</td><td><code>http://localhost:3000/checkout/success</code></td><td><code>https://my-ebookshop.vercel.app/checkout/success</code></td></tr>
+  <tr><td>실패 페이지</td><td><code>http://localhost:3000/checkout/fail</code></td><td><code>https://my-ebookshop.vercel.app/checkout/fail</code></td></tr>
+</table>
+<div class="note"><strong>[참고]</strong> 소셜 로그인과 달리 결제는 콘솔에 주소를 미리 등록하지 않는다. 성공/실패 주소는 코드에서 결제를 요청할 때 넘긴다. 그래서 Vercel 미리보기(Preview) 주소에서도 테스트할 수 있다.</div>
+</div>
+</details>
+
+<details class="step" id="s1">
+<summary><span class="arrow"></span>1. Next.js 프로젝트 준비</summary>
+<div class="content">
+<h3>1-1. 이미 프로젝트가 있다면</h3>
+<p><a href="project-setup.html">0번 강의</a>를 마쳤거나 Next.js 프로젝트가 이미 있으면 이 부분은 건너뛰고 <b>2부</b>로 간다. 그 프로젝트 폴더에서 이어서 한다.</p>
+
+<h3>1-2. 이 실습만 할 때: 연습용 프로젝트 만들기</h3>
+<ol class="steps">
+  <li>터미널에서 Node.js가 설치되어 있는지 확인한다. 버전이 안 나오면 <a href="https://nodejs.org/" target="_blank">nodejs.org</a>에서 LTS 버전을 설치한다.
+<div class="code-wrap"><pre><code>node --version</code></pre></div>
+  </li>
+  <li>프로젝트를 둘 폴더(예: <code>C:\dev</code>)에서 연습용 프로젝트를 만든다. <code>toss-practice</code> 폴더가 새로 생긴다.
+<div class="code-wrap"><pre><code>npx create-next-app@latest toss-practice --yes</code></pre></div>
+  </li>
+  <li>만든 폴더로 들어가 개발 서버를 켠다.
+<div class="code-wrap"><pre><code>cd toss-practice
+npm run dev</code></pre></div>
+  </li>
+  <li>브라우저에서 <code>http://localhost:3000</code>을 열어 Next.js 첫 화면이 보이면 준비 끝이다.</li>
+  <li>터미널에서 <span class="btn">Ctrl</span> + <span class="btn">C</span>를 눌러 서버를 끈다. 이후 단계는 모두 <code>toss-practice</code> 폴더에서 한다.</li>
+</ol>
+<div class="note"><strong>[참고]</strong> <code>--yes</code>는 기본 설정(TypeScript, Tailwind CSS, App Router)을 묻지 않고 그대로 쓰라는 뜻이다. 이미 파일이 있는 폴더에는 만들 수 없으니 새 폴더 이름을 쓴다.</div>
+<div class="note"><strong>[참고]</strong> Vercel 배포 없이 <b>로컬만으로 끝까지 실습할 수 있다.</b> Vercel 관련 단계(3-2, 6-4)는 건너뛴다.</div>
+</div>
+</details>
+
+<details class="step" id="s2">
+<summary><span class="arrow"></span>2. 테스트 키 발급</summary>
+<div class="content">
+<h3>2-1. 개발자센터 가입</h3>
+<ol class="steps">
+  <li><a href="https://developers.tosspayments.com/" target="_blank">토스페이먼츠 개발자센터</a>에 들어간다.</li>
+  <li><span class="btn">로그인</span> → 처음이면 회원가입을 한다.</li>
+  <li>가입을 마치면 <b>테스트 상점</b>이 자동으로 만들어진다.</li>
+</ol>
+
+<h3>2-2. 결제위젯 키 확인</h3>
+<ol class="steps">
+  <li>개발자센터 메뉴에서 <b>API 키</b>로 들어간다.</li>
+  <li><b>결제위젯 연동 키</b>를 찾는다.</li>
+  <li><b>클라이언트 키</b>(<code>test_gck_</code>로 시작)와 <b>시크릿 키</b>(<code>test_gsk_</code>로 시작)를 메모장에 복사해 둔다.</li>
+</ol>
+<div class="note warn"><strong>[중요]</strong> 키는 두 종류가 있다. 이번 실습은 <b>결제위젯 연동 키</b>(<code>gck</code> / <code>gsk</code>)를 쓴다. <b>API 개별 연동 키</b>(<code>ck</code> / <code>sk</code>)를 넣으면 결제위젯이 뜨지 않는다.</div>
+<table>
+  <tr><th>키</th><th>시작 글자</th><th>어디서 쓰나</th><th>노출</th></tr>
+  <tr><td>클라이언트 키</td><td><code>test_gck_</code></td><td>브라우저 (결제창 띄우기)</td><td>노출돼도 됨</td></tr>
+  <tr><td>시크릿 키</td><td><code>test_gsk_</code></td><td>서버 (결제 승인, 취소)</td><td><b>절대 노출 금지</b></td></tr>
+</table>
+<div class="note"><strong>[참고]</strong> 개발자센터 화면이 바뀌어 메뉴 위치가 다를 수 있다. "API 키"라는 메뉴 이름으로 찾으면 된다.</div>
+</div>
+</details>
+
+<details class="step" id="s3">
+<summary><span class="arrow"></span>3. 키 저장하기</summary>
+<div class="content">
+<h3>3-1. 로컬에 저장</h3>
+<ol class="steps">
+  <li>프로젝트 최상위 폴더의 <code>.env.local</code> 파일(없으면 새로 만든다)에 아래 두 줄을 넣고, 메모해 둔 값을 넣는다.
+<div class="code-wrap"><pre><code>NEXT_PUBLIC_TOSS_CLIENT_KEY=test_gck_여기에_클라이언트_키
+TOSS_SECRET_KEY=test_gsk_여기에_시크릿_키</code></pre></div>
+  </li>
+  <li>개발 서버가 켜져 있으면 껐다가 다시 켠다. 환경변수는 서버를 켤 때 읽힌다.</li>
+</ol>
+<div class="note warn"><strong>[중요]</strong> 클라이언트 키는 브라우저에서 써야 하므로 <code>NEXT_PUBLIC_</code>을 붙인다. 시크릿 키에는 <b>절대 붙이지 않는다.</b></div>
+
+<h3>3-2. Vercel에 저장 (Vercel에 배포했다면)</h3>
+<ol class="steps">
+  <li>터미널에서 두 키를 등록한다. 값을 물어보면 붙여 넣고, 환경은 모두 고른다.
+<div class="code-wrap"><pre><code>vercel env add NEXT_PUBLIC_TOSS_CLIENT_KEY
+vercel env add TOSS_SECRET_KEY</code></pre></div>
+  </li>
+  <li>이미 배포한 적이 있다면 <b>다시 배포해야</b> 새 환경변수가 반영된다.</li>
+</ol>
+</div>
+</details>
+
+<details class="step" id="s4">
+<summary><span class="arrow"></span>4. 결제창 띄우기</summary>
+<div class="content">
+<h3>4-1. SDK 설치</h3>
+<ol class="steps">
+  <li>프로젝트 폴더에서 설치한다.
+<div class="code-wrap"><pre><code>npm install @tosspayments/tosspayments-sdk</code></pre></div>
+  </li>
+</ol>
+
+<h3>4-2. 결제 페이지 만들기</h3>
+<ol class="steps">
+  <li><code>app/checkout/page.tsx</code> 파일을 만들고 아래 코드를 붙여 넣는다.
+<div class="code-wrap"><pre><code>'use client';
+// app/checkout/page.tsx — 결제위젯을 보여 주는 페이지
+import { ANONYMOUS, loadTossPayments } from '@tosspayments/tosspayments-sdk';
+import { useEffect, useRef, useState } from 'react';
+
+const client_key = process.env.NEXT_PUBLIC_TOSS_CLIENT_KEY!;
+const book_price = 15000; // 실습용 고정 금액
+
+export default function CheckoutPage() {
+  const [widgets, set_widgets] = useState&lt;any&gt;(null);
+  const is_started = useRef(false);
+
+  useEffect(() =&gt; {
+    // 개발 모드에서 두 번 실행되는 것을 막는다
+    if (is_started.current) return;
+    is_started.current = true;
+
+    async function init_widget() {
+      const toss_payments = await loadTossPayments(client_key);
+      // 로그인을 붙이면 ANONYMOUS 대신 회원 ID를 넣는다
+      const payment_widgets = toss_payments.widgets({ customerKey: ANONYMOUS });
+      await payment_widgets.setAmount({ currency: 'KRW', value: book_price });
+      await Promise.all([
+        payment_widgets.renderPaymentMethods({ selector: '#payment-method', variantKey: 'DEFAULT' }),
+        payment_widgets.renderAgreement({ selector: '#agreement', variantKey: 'AGREEMENT' }),
+      ]);
+      set_widgets(payment_widgets);
+    }
+    init_widget();
+  }, []);
+
+  async function handle_pay() {
+    await widgets.requestPayment({
+      orderId: crypto.randomUUID(), // 실제로는 서버가 만든 주문 ID
+      orderName: '나의 첫 전자책',
+      successUrl: window.location.origin + '/checkout/success',
+      failUrl: window.location.origin + '/checkout/fail',
+    });
+  }
+
+  return (
+    &lt;main style={{ maxWidth: 600, margin: '40px auto' }}&gt;
+      &lt;h1&gt;나의 첫 전자책&lt;/h1&gt;
+      &lt;div id="payment-method" /&gt;
+      &lt;div id="agreement" /&gt;
+      &lt;button onClick={handle_pay} disabled={!widgets}&gt;
+        {book_price.toLocaleString()}원 결제하기
+      &lt;/button&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+  </li>
+</ol>
+<div class="note"><strong>[참고]</strong> 코드의 흐름: 키로 SDK 불러오기 → 금액 설정 → 결제 수단과 약관 화면 그리기 → 버튼을 누르면 <code>requestPayment</code>로 결제 요청. 주문 ID는 실습이라 브라우저에서 만들지만, 실제로는 서버가 DB에 주문을 만들고 그 ID를 쓴다.</div>
+
+<h3>4-3. 결제창 확인</h3>
+<ol class="steps">
+  <li>개발 서버를 실행한다.
+<div class="code-wrap"><pre><code>npm run dev</code></pre></div>
+  </li>
+  <li>브라우저에서 <code>http://localhost:3000/checkout</code>을 연다.</li>
+  <li>결제 수단 목록과 약관 동의 화면이 보이면 성공이다. (아직 결제 버튼은 누르지 않는다)</li>
+</ol>
+</div>
+</details>
+
+<details class="step" id="s5">
+<summary><span class="arrow"></span>5. 결제 승인하기</summary>
+<div class="content">
+<h3>5-1. 성공 페이지 만들기 (승인 요청)</h3>
+<ol class="steps">
+  <li>결제가 끝나면 토스페이먼츠가 성공 주소 뒤에 <code>paymentKey</code>, <code>orderId</code>, <code>amount</code>를 붙여 보내 준다.</li>
+  <li><code>app/checkout/success/page.tsx</code> 파일을 만들고 아래 코드를 붙여 넣는다. 서버에서 시크릿 키로 <b>승인 API</b>를 호출한다.
+<div class="code-wrap"><pre><code>// app/checkout/success/page.tsx — 결제 승인 후 결과를 보여 주는 페이지
+import { Suspense } from 'react';
+
+type Props = {
+  searchParams: Promise&lt;{ paymentKey: string; orderId: string; amount: string }&gt;;
+};
+
+export default function SuccessPage({ searchParams }: Props) {
+  // 승인 요청이 끝날 때까지 "결제 승인 중..."을 먼저 보여 준다
+  return (
+    &lt;main style={{ maxWidth: 600, margin: '40px auto' }}&gt;
+      &lt;Suspense fallback={&lt;p&gt;결제 승인 중...&lt;/p&gt;}&gt;
+        &lt;ConfirmResult searchParams={searchParams} /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}
+
+async function ConfirmResult({ searchParams }: Props) {
+  const { paymentKey, orderId, amount } = await searchParams;
+
+  // 실제로는 여기서 DB의 주문 금액과 amount가 같은지 먼저 확인한다
+
+  // 시크릿 키 뒤에 콜론(:)을 붙여 Base64로 인코딩한다
+  const secret_key = process.env.TOSS_SECRET_KEY!;
+  const auth_header = 'Basic ' + Buffer.from(secret_key + ':').toString('base64');
+
+  const res = await fetch('https://api.tosspayments.com/v1/payments/confirm', {
+    method: 'POST',
+    headers: { Authorization: auth_header, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ paymentKey, orderId, amount: Number(amount) }),
+    cache: 'no-store',
+  });
+  const result = await res.json();
+
+  if (!res.ok) {
+    return (
+      &lt;&gt;
+        &lt;h1&gt;결제 승인 실패&lt;/h1&gt;
+        &lt;p&gt;{result.code}: {result.message}&lt;/p&gt;
+      &lt;/&gt;
+    );
+  }
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;결제 완료&lt;/h1&gt;
+      &lt;p&gt;주문번호: {result.orderId}&lt;/p&gt;
+      &lt;p&gt;결제 금액: {result.totalAmount.toLocaleString()}원&lt;/p&gt;
+      &lt;p&gt;결제 수단: {result.method}&lt;/p&gt;
+      &lt;p&gt;paymentKey: {result.paymentKey}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+  </li>
+</ol>
+<div class="note"><strong>[참고]</strong> 승인 요청 부분을 <code>&lt;Suspense&gt;</code>로 감싼다. Next.js 16 새 프로젝트는 <code>cacheComponents</code>가 켜져 있어서, 주소의 값(<code>searchParams</code>)이나 <code>fetch</code>처럼 요청마다 달라지는 데이터는 <code>&lt;Suspense&gt;</code> 안에서 읽어야 한다. 감싸지 않으면 <code>npm run build</code>에서 "uncached or runtime data during prerendering" 오류가 난다.</div>
+<div class="note warn"><strong>[중요]</strong> 실제 서비스에서는 승인 요청 전에 <b>DB에 저장한 주문 금액과 <code>amount</code>가 같은지</b> 꼭 확인한다. 주소의 금액은 사용자가 바꿀 수 있기 때문이다.</div>
+
+<h3>5-2. 실패 페이지 만들기</h3>
+<ol class="steps">
+  <li><code>app/checkout/fail/page.tsx</code> 파일을 만들고 아래 코드를 붙여 넣는다.
+<div class="code-wrap"><pre><code>// app/checkout/fail/page.tsx — 결제 실패나 취소 시 보여 주는 페이지
+import { Suspense } from 'react';
+
+type Props = {
+  searchParams: Promise&lt;{ code: string; message: string }&gt;;
+};
+
+export default function FailPage({ searchParams }: Props) {
+  return (
+    &lt;main style={{ maxWidth: 600, margin: '40px auto' }}&gt;
+      &lt;h1&gt;결제 실패&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;p&gt;불러오는 중...&lt;/p&gt;}&gt;
+        &lt;FailMessage searchParams={searchParams} /&gt;
+      &lt;/Suspense&gt;
+      &lt;a href="/checkout"&gt;다시 시도하기&lt;/a&gt;
+    &lt;/main&gt;
+  );
+}
+
+async function FailMessage({ searchParams }: Props) {
+  const { code, message } = await searchParams;
+  return &lt;p&gt;{code}: {message}&lt;/p&gt;;
+}</code></pre></div>
+  </li>
+</ol>
+</div>
+</details>
+
+<details class="step" id="s6">
+<summary><span class="arrow"></span>6. 테스트 결제와 취소</summary>
+<div class="content">
+<h3>6-1. 로컬에서 테스트 결제</h3>
+<ol class="steps">
+  <li><code>http://localhost:3000/checkout</code>에서 결제 수단으로 <b>카드</b>를 고르고 <span class="btn">15,000원 결제하기</span>를 누른다.</li>
+  <li>결제창의 안내에 따라 진행한다. 테스트 환경이라 실제로 돈이 나가지 않는다.</li>
+  <li><b>결제 완료</b> 화면에 주문번호, 금액, <code>paymentKey</code>가 보이면 성공이다. <code>paymentKey</code>는 취소할 때 쓰니 복사해 둔다.</li>
+  <li>결제창에서 일부러 <span class="btn">닫기</span>를 눌러 <b>결제 실패</b> 화면이 나오는지도 확인한다.</li>
+</ol>
+
+<h3>6-2. 개발자센터에서 결제 내역 확인</h3>
+<ol class="steps">
+  <li>개발자센터에서 테스트 결제 내역 메뉴로 들어간다.</li>
+  <li>방금 한 결제가 <b>완료</b> 상태로 보이는지 확인한다.</li>
+</ol>
+
+<h3>6-3. 결제 취소(환불) 해 보기</h3>
+<ol class="steps">
+  <li>터미널에서 아래 명령의 <code>paymentKey</code>와 시크릿 키를 바꿔 실행한다. 시크릿 키 끝의 <code>:</code>는 지우지 않는다.
+<div class="code-wrap"><pre><code>curl -X POST https://api.tosspayments.com/v1/payments/여기에_paymentKey/cancel \
+  -u test_gsk_여기에_시크릿_키: \
+  -H "Content-Type: application/json" \
+  -d '{"cancelReason":"테스트 환불"}'</code></pre></div>
+  </li>
+  <li>응답에 <code>"status":"CANCELED"</code>가 보이면 성공이다.</li>
+  <li>개발자센터 결제 내역에서도 <b>취소</b> 상태로 바뀌었는지 확인한다.</li>
+</ol>
+<div class="note"><strong>[참고]</strong> 실제 쇼핑몰에서는 관리자 화면의 "환불" 버튼이 서버에서 같은 취소 API를 호출하게 만든다.</div>
+
+<h3>6-4. Vercel에서 테스트 결제 (Vercel에 배포했다면)</h3>
+<ol class="steps">
+  <li>코드를 GitHub에 올려 배포한다.
+<div class="code-wrap"><pre><code>git add .
+git commit -m "토스페이먼츠 테스트 결제 추가"
+git push</code></pre></div>
+  </li>
+  <li>배포가 끝나면 <code>https://my-ebookshop.vercel.app/checkout</code>에서 6-1을 똑같이 해 본다.</li>
+</ol>
+</div>
+</details>
+
+<details class="step" id="s7">
+<summary><span class="arrow"></span>7. 자주 막히는 곳</summary>
+<div class="content">
+<details>
+  <summary>결제위젯이 안 보여요</summary>
+  <p>① 클라이언트 키가 <code>test_gck_</code>로 시작하는지 확인한다 (API 개별 연동 키 <code>test_ck_</code>를 넣으면 안 된다). ② <code>.env.local</code>을 고친 뒤 개발 서버를 다시 켰는지 확인한다. ③ 브라우저 개발자 도구(F12)의 Console 탭에서 오류 메시지를 본다.</p>
+</details>
+<details>
+  <summary>결제위젯이 두 번 그려지거나 오류가 나요</summary>
+  <p>개발 모드에서는 <code>useEffect</code>가 두 번 실행된다. 4-2 코드의 <code>is_started</code> 확인 부분이 빠지지 않았는지 본다.</p>
+</details>
+<details>
+  <summary>승인할 때 UNAUTHORIZED_KEY 오류가 나요</summary>
+  <p>시크릿 키가 틀렸거나, 결제위젯 키(<code>test_gsk_</code>)가 아니거나, 인코딩할 때 키 뒤의 <code>:</code>가 빠졌다. 클라이언트 키와 시크릿 키는 <b>같은 종류의 짝</b>이어야 한다.</p>
+</details>
+<details>
+  <summary>빌드할 때 "uncached or runtime data during prerendering" 오류가 나요</summary>
+  <p><code>searchParams</code>나 <code>fetch</code>를 <code>&lt;Suspense&gt;</code> 밖에서 읽었다. 5-1, 5-2 코드처럼 데이터를 읽는 부분을 별도 컴포넌트로 빼고 <code>&lt;Suspense&gt;</code>로 감싼다.</p>
+</details>
+<details>
+  <summary>성공 페이지를 새로고침하면 "이미 처리된 결제"라고 나와요</summary>
+  <p>정상이다. 승인은 한 번만 된다. 실제 서비스에서는 승인 결과를 DB에 저장하고, 이미 승인된 주문이면 승인 요청 없이 결과만 보여 준다.</p>
+</details>
+<details>
+  <summary>로컬에서는 되는데 Vercel에서만 안 돼요</summary>
+  <p>Vercel에 환경변수 2개가 등록됐는지 <code>vercel env ls</code>로 확인한다. 등록한 뒤에는 <b>다시 배포</b>해야 반영된다. 특히 <code>NEXT_PUBLIC_</code> 값은 빌드할 때 코드에 들어가므로 재배포가 꼭 필요하다.</p>
+</details>
+<details>
+  <summary>실제 결제는 언제 할 수 있나요?</summary>
+  <p>사업자등록, 통신판매업 신고 후 토스페이먼츠와 <b>전자결제 계약</b>을 맺고 심사를 받으면 <code>live_</code>로 시작하는 실제 키가 나온다. 코드는 그대로 두고 키만 바꾸면 된다.</p>
+</details>
+</div>
+</details>
+
+<details class="step" id="s8">
+<summary><span class="arrow"></span>8. 최종 점검표</summary>
+<div class="content">
+<ul class="check">
+  <li><label><input type="checkbox"> 개발자센터에서 결제위젯 연동 키(<code>test_gck_</code>, <code>test_gsk_</code>)를 받았다</label></li>
+  <li><label><input type="checkbox"> <code>.env.local</code>에 키 2개를 저장했다 (Vercel을 쓰면 Vercel에도)</label></li>
+  <li><label><input type="checkbox"> 시크릿 키에 <code>NEXT_PUBLIC_</code>을 붙이지 않았다</label></li>
+  <li><label><input type="checkbox"> <code>/checkout</code>에서 결제위젯이 보인다</label></li>
+  <li><label><input type="checkbox"> 테스트 결제 후 "결제 완료" 화면이 나온다</label></li>
+  <li><label><input type="checkbox"> 결제창을 닫으면 "결제 실패" 화면이 나온다</label></li>
+  <li><label><input type="checkbox"> 개발자센터 결제 내역에서 완료 상태를 확인했다</label></li>
+  <li><label><input type="checkbox"> curl로 결제를 취소하고 CANCELED를 확인했다</label></li>
+  <li><label><input type="checkbox"> (Vercel을 쓰면) Vercel 주소에서도 테스트 결제가 된다</label></li>
+</ul>
+
+<div class="note"><strong>[다음 실습]</strong> 주문을 DB에 저장하고, 결제가 승인된 사람만 PDF를 내려받게 만든다.</div>
+</div>
+</details>
+
+<footer>
+  상세 설계는 프로젝트 문서 <code>docs/plan/mvp-plan.md</code>의 결제 부분을 참고한다. 개발자센터 메뉴 이름과 위치는 바뀔 수 있다.
+</footer>
+</div>
+<script>
+  // 목차를 누르면 해당 카드를 연다
+  document.querySelectorAll('.toc a').forEach(function (toc_link) {
+    toc_link.addEventListener('click', function () {
+      var target_step = document.getElementById(toc_link.getAttribute('href').slice(1));
+      if (target_step) target_step.open = true;
+    });
+  });
+
+  // 주소에 #s3 처럼 카드 id가 붙어 있으면 그 카드를 열고 이동한다
+  function open_step_by_hash() {
+    var step_id = decodeURIComponent(location.hash.slice(1));
+    var target_step = step_id ? document.getElementById(step_id) : null;
+    if (target_step && target_step.tagName === 'DETAILS') {
+      target_step.open = true;
+      target_step.scrollIntoView();
+    }
+  }
+  open_step_by_hash();
+  window.addEventListener('hashchange', open_step_by_hash);
+
+  // 코드 블록마다 복사 버튼을 붙인다 (줄 끝의 # 주석은 빼고 복사)
+  document.querySelectorAll('.code-wrap').forEach(function (wrap) {
+    var copy_btn = document.createElement('button');
+    copy_btn.className = 'copy';
+    copy_btn.textContent = '복사';
+    copy_btn.addEventListener('click', function () {
+      var raw_text = wrap.querySelector('code').innerText;
+      var clean_text = raw_text.split('\n').map(function (line) {
+        return line.replace(/\s+#.*$/, '');
+      }).join('\n');
+      navigator.clipboard.writeText(clean_text).then(function () {
+        copy_btn.textContent = '복사됨';
+        setTimeout(function () { copy_btn.textContent = '복사'; }, 1500);
+      });
+    });
+    wrap.appendChild(copy_btn);
+  });
+</script>
+</body>
+</html>

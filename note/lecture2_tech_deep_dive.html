@@ -894,7 +894,7 @@ LIMIT 10;</code></pre>
 4. <code>scores</code>에 <code>play_ms INTEGER</code> 열을 추가하는 SQL을 쓰세요. 기존 데이터가 있을 때 주의할 점은?
 5. <code>cutoff</code> CTE에서 <code>&gt;</code>를 <code>&gt;=</code>로 바꾸면 어떤 테스트가 실패할까요? (<code>tests/api.test.mjs</code>에서 찾아보세요)
 
-해답은 <a href="#13-%EB%B6%80%EB%A1%9D-%EC%9A%A9%EC%96%B4%EC%A7%91%EA%B3%BC-%EC%97%B0%EC%8A%B5%EB%AC%B8%EC%A0%9C-%ED%95%B4%EB%8B%B5" target="_blank">13장</a>에 있습니다.</div>
+해답은 <a href="#step12" data-step="step12">13장</a>에 있습니다.</div>
 </div>
 </details>
 <details id="step8">
@@ -1207,8 +1207,8 @@ LIMIT 10;</code></pre>
 </div>
 
 <script>
-  // 목차를 클릭하면 해당 단계를 펼치고 그 위치로 이동
-  document.querySelectorAll(".toc a").forEach(function (toc_link) {
+  // 목차나 본문의 단계 링크(data-step)를 클릭하면 해당 단계를 펼치고 그 위치로 이동
+  document.querySelectorAll("a[data-step]").forEach(function (toc_link) {
     toc_link.addEventListener("click", function () {
       const target_step = document.getElementById(toc_link.dataset.step);
       target_step.open = true;
